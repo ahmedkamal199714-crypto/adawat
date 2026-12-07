@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أدوات عربية | تحويل النص إلى كلام، ضغط الصور، دمج PDF، تصحيح النصوص</title>
+<meta name="description" content="أدوات عربية مجانية تعمل مباشرة من المتصفح: تحويل النص العربي إلى كلام، ضغط الصور وتقليل حجمها، دمج ملفات PDF، وتصحيح الأخطاء الشائعة في النصوص العربية. بدون تسجيل وبدون رفع ملفاتك إلى أي خادم.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f9;
+  --card:#ffffff;
+  --ink:#1c2b3a;
+  --muted:#5b6b7c;
+  --line:#e4e9f0;
+  --brand:#14506e;
+  --brand-soft:#e8f2f7;
+  --accent:#0e7c66;
+  --accent-soft:#e6f4f0;
+  --danger:#b3402e;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(16,42,67,.05),0 8px 24px rgba(16,42,67,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Cairo',system-ui,'Segoe UI',Tahoma,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.7;
+}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+
+/* Header */
+header.site{
+  background:var(--card);
+  border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:50;
+}
+header.site .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo-mark{
+  width:38px;height:38px;border-radius:10px;flex:none;
+  background:linear-gradient(135deg,var(--brand),#1d6d95);
+  display:flex;align-items:center;justify-content:center;
+}
+.logo-mark svg{width:20px;height:20px}
+.logo b{font-size:19px;font-weight:800}
+.logo small{display:block;font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.2}
+nav.tools-nav{display:flex;gap:4px;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none}
+nav.tools-nav::-webkit-scrollbar{display:none}
+nav.tools-nav a{
+  white-space:nowrap;text-decoration:none;color:var(--muted);
+  font-size:13.5px;font-weight:700;padding:7px 12px;border-radius:9px;
+  transition:background .15s,color .15s;
+}
+nav.tools-nav a:hover{background:var(--brand-soft);color:var(--brand)}
+
+/* Hero */
+.hero{padding:46px 0 10px;text-align:center}
+.hero h1{font-size:30px;font-weight:800;line-height:1.4}
+.hero p{color:var(--muted);max-width:620px;margin:10px auto 0;font-size:15.5px}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.badge{
+  background:var(--card);border:1px solid var(--line);border-radius:999px;
+  font-size:12.5px;font-weight:700;color:var(--muted);padding:5px 13px;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.badge svg{width:13px;height:13px}
+
+/* Cards overview */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:26px 0 8px}
+.card-link{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 16px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);
+  transition:transform .15s,border-color .15s;display:block;
+}
+.card-link:hover{transform:translateY(-2px);border-color:#c9d8e4}
+.card-link .ic{
+  width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  margin-bottom:10px;
+}
+.card-link .ic svg{width:21px;height:21px}
+.card-link h3{font-size:15.5px;font-weight:800;margin-bottom:3px}
+.card-link p{font-size:12.8px;color:var(--muted);line-height:1.6}
+
+/* Tool sections */
+section.tool{padding:34px 0 6px}
+.tool-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.tool-head .ic{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.tool-head .ic svg{width:23px;height:23px}
+.tool-head h2{font-size:21px;font-weight:800}
+.tool-head p{font-size:13px;color:var(--muted)}
+.panel{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:20px;margin-top:12px;
+}
+.ic-blue{background:var(--brand-soft);color:var(--brand)}
+.ic-green{background:var(--accent-soft);color:var(--accent)}
+.ic-amber{background:#fbf3e4;color:#a06807}
+.ic-rose{background:#faecea;color:var(--danger)}
+
+label.lbl{display:block;font-size:13.5px;font-weight:700;margin:14px 0 6px}
+label.lbl:first-child{margin-top:0}
+textarea.inp,select.inp,input[type=text].inp{
+  width:100%;border:1.5px solid var(--line);border-radius:10px;background:#fbfcfe;
+  font-family:inherit;font-size:15px;color:var(--ink);padding:11px 13px;outline:none;
+  transition:border-color .15s;
+}
+textarea.inp:focus,select.inp:focus{border-color:var(--brand)}
+textarea.inp{min-height:130px;resize:vertical;line-height:1.9}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.row>div{flex:1;min-width:170px}
+
+input[type=range]{width:100%;accent-color:var(--brand);margin-top:8px}
+.range-val{font-size:12.5px;color:var(--muted);font-weight:700}
+
+.btn{
+  font-family:inherit;font-size:14.5px;font-weight:800;border:none;border-radius:10px;
+  padding:11px 22px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;
+  transition:filter .15s,transform .1s;
+}
+.btn:active{transform:scale(.98)}
+.btn svg{width:16px;height:16px}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{filter:brightness(1.1)}
+.btn-green{background:var(--accent);color:#fff}
+.btn-green:hover{filter:brightness(1.08)}
+.btn-ghost{background:var(--card);border:1.5px solid var(--line);color:var(--muted)}
+.btn-ghost:hover{border-color:#c3cfdb;color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+.status{font-size:13px;font-weight:700;color:var(--muted);margin-top:12px;min-height:20px}
+.status.ok{color:var(--accent)}
+.status.err{color:var(--danger)}
+
+.drop{
+  border:2px dashed #c3d2df;border-radius:12px;background:#fafcfe;
+  padding:30px 16px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s;
+}
+.drop:hover,.drop.over{border-color:var(--brand);background:var(--brand-soft)}
+.drop b{display:block;font-size:15px}
+.drop span{font-size:12.8px;color:var(--muted)}
+input[type=file].hidden{display:none}
+
+.file-list{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.file-item{
+  display:flex;align-items:center;gap:10px;border:1px solid var(--line);
+  border-radius:10px;padding:9px 12px;background:#fbfcfe;font-size:13.5px;
+}
+.file-item .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.file-item .sz{color:var(--muted);font-size:12px;white-space:nowrap}
+.file-item .saved{color:var(--accent);font-weight:800;font-size:12px;white-space:nowrap}
+.file-item button{
+  border:1.5px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;
+  font-family:inherit;font-size:12.5px;font-weight:800;color:var(--brand);padding:5px 12px;white-space:nowrap;
+}
+.file-item button.ord{color:var(--muted);padding:5px 9px}
+.file-item button:hover{border-color:var(--brand)}
+
+.issues{margin-top:14px;display:flex;flex-direction:column;gap:7px}
+.issue{
+  display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;
+  padding:8px 13px;background:#fbfcfe;font-size:13.5px;
+}
+.issue .cnt{
+  background:var(--brand-soft);color:var(--brand);border-radius:999px;
+  font-size:12px;font-weight:800;padding:2px 11px;white-space:nowrap;
+}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.stat{background:var(--brand-soft);border-radius:9px;padding:6px 14px;font-size:12.8px;font-weight:800;color:var(--brand)}
+
+.note{
+  margin-top:14px;background:#fbf7ec;border:1px solid #eee3c2;border-radius:10px;
+  padding:10px 14px;font-size:12.8px;color:#7a6420;line-height:1.7;
+}
+
+/* Footer */
+footer{margin-top:46px;background:var(--card);border-top:1px solid var(--line);padding:30px 0 24px}
+footer h4{font-size:15px;font-weight:800;margin-bottom:6px}
+footer p{font-size:13px;color:var(--muted);max-width:720px}
+footer .copy{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);text-align:center}
+
+@media (max-width:860px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .hero h1{font-size:24px}
+}
+@media (max-width:520px){
+  .cards{grid-template-columns:1fr 1fr;gap:10px}
+  .card-link{padding:14px 12px}
+  .panel{padding:15px}
+  .hero{padding:32px 0 6px}
+  .hero h1{font-size:21px}
+  .logo b{font-size:16px;white-space:nowrap}
+  .logo small{display:none}
+  .logo-mark{width:32px;height:32px}
+}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#top">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.7 2.7-2-2 2.7-2.7z"/></svg>
+      </span>
+      <span><b>أدوات عربية</b><small>أدوات مجانية تعمل من متصفحك</small></span>
+    </a>
+    <nav class="tools-nav">
+      <a href="#tts">نص إلى كلام</a>
+      <a href="#compress">ضغط الصور</a>
+      <a href="#pdf">دمج PDF</a>
+      <a href="#spell">تصحيح النصوص</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap" id="top">
+
+  <div class="hero">
+    <h1>أدوات عربية مجانية، سريعة، وبلا تسجيل</h1>
+    <p>كل الأدوات تعمل مباشرة داخل متصفحك. ملفاتك ونصوصك لا تغادر جهازك ولا تُرفع إلى أي خادم.</p>
+    <div class="badges">
+      <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="#0e7c66" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>مجاني بالكامل</span>
+      <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="#14506e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>خصوصية تامة</span>
+      <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="#a06807" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>يعمل على الجوال والكمبيوتر</span>
+    </div>
+  </div>
+
+  <div class="cards">
+    <a class="card-link" href="#tts">
+      <span class="ic ic-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg></span>
+      <h3>نص إلى كلام</h3>
+      <p>حوّل أي نص عربي إلى صوت مسموع بأصوات جهازك.</p>
+    </a>
+    <a class="card-link" href="#compress">
+      <span class="ic ic-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.8"/><path d="m21 15-5-5L5 21"/></svg></span>
+      <h3>ضغط الصور</h3>
+      <p>قلّل حجم صورك مع الحفاظ على جودتها.</p>
+    </a>
+    <a class="card-link" href="#pdf">
+      <span class="ic ic-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span>
+      <h3>دمج PDF</h3>
+      <p>ادمج عدة ملفات PDF في ملف واحد مرتب.</p>
+    </a>
+    <a class="card-link" href="#spell">
+      <span class="ic ic-rose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg></span>
+      <h3>تصحيح النصوص</h3>
+      <p>صحّح الأخطاء الشائعة ونسّق نصك العربي.</p>
+    </a>
+  </div>
+
+  <!-- ======================= TTS ======================= -->
+  <section class="tool" id="tts">
+    <div class="tool-head">
+      <span class="ic ic-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg></span>
+      <div><h2>تحويل النص إلى كلام</h2><p>اكتب أو الصق نصًا عربيًا واستمع إليه فورًا</p></div>
+    </div>
+    <div class="panel">
+      <label class="lbl" for="tts-text">النص</label>
+      <textarea class="inp" id="tts-text" placeholder="اكتب النص العربي هنا…" dir="rtl"></textarea>
+      <div class="row" style="margin-top:14px">
+        <div>
+          <label class="lbl" for="tts-voice">الصوت</label>
+          <select class="inp" id="tts-voice"></select>
+        </div>
+        <div>
+          <label class="lbl">سرعة القراءة <span class="range-val" id="tts-rate-val">1.0</span></label>
+          <input type="range" id="tts-rate" min="0.5" max="1.5" step="0.1" value="1">
+        </div>
+        <div>
+          <label class="lbl">حدة الصوت <span class="range-val" id="tts-pitch-val">1.0</span></label>
+          <input type="range" id="tts-pitch" min="0.5" max="1.5" step="0.1" value="1">
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="tts-play">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          استمع
+        </button>
+        <button class="btn btn-ghost" id="tts-stop">إيقاف</button>
+      </div>
+      <div class="status" id="tts-status"></div>
+      <div class="note">الأصوات المتاحة تعتمد على جهازك ومتصفحك. متصفح كروم يوفّر عادة صوتًا عربيًا جاهزًا، وعلى الجوال تظهر أصوات النظام العربية إن وُجدت.</div>
+    </div>
+  </section>
+
+  <!-- ======================= Image compress ======================= -->
+  <section class="tool" id="compress">
+    <div class="tool-head">
+      <span class="ic ic-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.8"/><path d="m21 15-5-5L5 21"/></svg></span>
+      <div><h2>ضغط الصور</h2><p>قلّل حجم الصور دون مغادرة ملفاتك لجهازك</p></div>
+    </div>
+    <div class="panel">
+      <div class="drop" id="img-drop">
+        <b>اسحب الصور هنا أو اضغط للاختيار</b>
+        <span>JPG أو PNG أو WebP — يمكنك اختيار أكثر من صورة</span>
+      </div>
+      <input type="file" class="hidden" id="img-input" accept="image/jpeg,image/png,image/webp" multiple>
+      <div class="row" style="margin-top:14px">
+        <div>
+          <label class="lbl">جودة الضغط <span class="range-val" id="img-q-val">70%</span></label>
+          <input type="range" id="img-q" min="10" max="95" step="5" value="70">
+        </div>
+        <div>
+          <label class="lbl" for="img-fmt">صيغة الحفظ</label>
+          <select class="inp" id="img-fmt">
+            <option value="auto">نفس صيغة الصورة</option>
+            <option value="image/jpeg">JPG</option>
+            <option value="image/webp">WebP</option>
+            <option value="image/png">PNG</option>
+          </select>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-green" id="img-run" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+          اضغط الصور
+        </button>
+        <button class="btn btn-primary" id="img-zip" disabled>تحميل الكل (ZIP)</button>
+        <button class="btn btn-ghost" id="img-clear">مسح</button>
+      </div>
+      <div class="file-list" id="img-list"></div>
+      <div class="status" id="img-status"></div>
+    </div>
+  </section>
+
+  <!-- ======================= PDF merge ======================= -->
+  <section class="tool" id="pdf">
+    <div class="tool-head">
+      <span class="ic ic-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span>
+      <div><h2>دمج ملفات PDF</h2><p>رتّب ملفاتك ثم ادمجها في ملف واحد</p></div>
+    </div>
+    <div class="panel">
+      <div class="drop" id="pdf-drop">
+        <b>اسحب ملفات PDF هنا أو اضغط للاختيار</b>
+        <span>ملفان أو أكثر — الدمج يتم على جهازك</span>
+      </div>
+      <input type="file" class="hidden" id="pdf-input" accept="application/pdf" multiple>
+      <div class="file-list" id="pdf-list"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="pdf-run" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+          ادمج الملفات
+        </button>
+        <button class="btn btn-ghost" id="pdf-clear">مسح</button>
+      </div>
+      <div class="status" id="pdf-status"></div>
+    </div>
+  </section>
+
+  <!-- ======================= Arabic text fixer ======================= -->
+  <section class="tool" id="spell">
+    <div class="tool-head">
+      <span class="ic ic-rose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg></span>
+      <div><h2>تصحيح النص العربي</h2><p>صحّح الأخطاء الإملائية الشائعة ومشاكل التنسيق في نصك</p></div>
+    </div>
+    <div class="panel">
+      <label class="lbl" for="sp-text">النص</label>
+      <textarea class="inp" id="sp-text" placeholder="الصق النص العربي هنا…" dir="rtl"></textarea>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="sp-check">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          افحص النص
+        </button>
+        <button class="btn btn-green" id="sp-apply" disabled>طبّق التصحيحات</button>
+        <button class="btn btn-ghost" id="sp-copy">نسخ النص</button>
+        <button class="btn btn-ghost" id="sp-clear">مسح</button>
+      </div>
+      <div class="stats" id="sp-stats" style="display:none">
+        <span class="stat" id="sp-words"></span>
+        <span class="stat" id="sp-chars"></span>
+      </div>
+      <div class="issues" id="sp-issues"></div>
+      <div class="status" id="sp-status"></div>
+      <div class="note">يفحص الأداةُ الأخطاءَ الإملائية الشائعة (مثل «إنشاء الله» ← «إن شاء الله»، و«الى» ← «إلى»)، وتكرار الكلمات، والمسافات الزائدة ومواضع علامات الترقيم، والتطويل (المدّ الزائد ــ). الفحص النحوي الكامل يحتاج خدمة متخصصة وهو ضمن التطوير القادم.</div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <h4>لماذا أدوات عربية؟</h4>
+    <p>معظم أدوات الويب المجانية مصممة للإنجليزية. هنا تجد أدوات سريعة مصممة للعربية: واجهة من اليمين إلى اليسار، دعم كامل للنصوص العربية، وكل شيء يعمل على جهازك مباشرة دون رفع ملفاتك أو إنشاء حساب.</p>
+    <div class="copy">أدوات عربية — جميع الأدوات مجانية وتعمل داخل المتصفح.</div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+
+function downloadBlob(blob, name){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+}
+function fmtSize(bytes){
+  if (bytes < 1024) return bytes + ' بايت';
+  if (bytes < 1024*1024) return (bytes/1024).toFixed(1) + ' ك.ب';
+  return (bytes/(1024*1024)).toFixed(2) + ' م.ب';
+}
+
+/* ---------------- Text to speech ---------------- */
+(function(){
+  const textEl = $('tts-text'), voiceEl = $('tts-voice'),
+        rateEl = $('tts-rate'), pitchEl = $('tts-pitch'),
+        statusEl = $('tts-status');
+  let voices = [];
+
+  function loadVoices(){
+    const all = speechSynthesis.getVoices();
+    const ar = all.filter(v => v.lang && v.lang.toLowerCase().replace('_','-').startsWith('ar'));
+    voices = ar.length ? ar : all;
+    voiceEl.innerHTML = '';
+    voices.forEach((v, i) => {
+      const o = document.createElement('option');
+      o.value = i;
+      o.textContent = v.name + ' (' + v.lang + ')';
+      voiceEl.appendChild(o);
+    });
+    if (!all.length) statusEl.textContent = 'متصفحك لا يوفر أصوات قراءة. جرّب كروم.';
+    else if (!ar.length) statusEl.textContent = 'لا يوجد صوت عربي مثبت على جهازك؛ ستُستخدم الأصوات المتاحة.';
+    else statusEl.textContent = '';
+  }
+  if ('speechSynthesis' in window){
+    loadVoices();
+    speechSynthesis.onvoiceschanged = loadVoices;
+  } else {
+    statusEl.textContent = 'متصفحك لا يدعم تحويل النص إلى كلام.';
+  }
+
+  rateEl.addEventListener('input', () => $('tts-rate-val').textContent = Number(rateEl.value).toFixed(1));
+  pitchEl.addEventListener('input', () => $('tts-pitch-val').textContent = Number(pitchEl.value).toFixed(1));
+
+  $('tts-play').addEventListener('click', () => {
+    const text = textEl.value.trim();
+    if (!text){ statusEl.textContent = 'اكتب نصًا أولًا.'; statusEl.className = 'status err'; return; }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const v = voices[Number(voiceEl.value)];
+    if (v){ u.voice = v; u.lang = v.lang; } else { u.lang = 'ar-SA'; }
+    u.rate = Number(rateEl.value);
+    u.pitch = Number(pitchEl.value);
+    u.onend = () => { statusEl.textContent = 'انتهت القراءة.'; statusEl.className = 'status ok'; };
+    u.onerror = () => { statusEl.textContent = 'تعذّرت القراءة على هذا الجهاز.'; statusEl.className = 'status err'; };
+    speechSynthesis.speak(u);
+    statusEl.textContent = 'جارٍ القراءة…'; statusEl.className = 'status';
+  });
+  $('tts-stop').addEventListener('click', () => {
+    speechSynthesis.cancel();
+    statusEl.textContent = 'توقفت القراءة.'; statusEl.className = 'status';
+  });
+})();
+
+/* ---------------- Image compression ---------------- */
+(function(){
+  const drop = $('img-drop'), input = $('img-input'),
+        qEl = $('img-q'), fmtEl = $('img-fmt'),
+        listEl = $('img-list'), statusEl = $('img-status');
+  let files = [], results = [];
+
+  drop.addEventListener('click', () => input.click());
+  ['dragover','dragenter'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+  drop.addEventListener('drop', e => addFiles(e.dataTransfer.files));
+  input.addEventListener('change', () => addFiles(input.files));
+  qEl.addEventListener('input', () => $('img-q-val').textContent = qEl.value + '%');
+
+  function addFiles(fl){
+    for (const f of fl){
+      if (/^image\/(jpeg|png|webp)$/.test(f.type)) files.push(f);
+    }
+    results = [];
+    renderList();
+    $('img-run').disabled = !files.length;
+    $('img-zip').disabled = true;
+    statusEl.textContent = files.length ? files.length + ' صورة جاهزة للضغط.' : 'اختر صورًا بصيغة JPG أو PNG أو WebP.';
+    statusEl.className = 'status';
+  }
+
+  function renderList(){
+    listEl.innerHTML = '';
+    const items = results.length ? results : files.map(f => ({ name: f.name, orig: f.size }));
+    items.forEach((r, i) => {
+      const div = document.createElement('div');
+      div.className = 'file-item';
+      const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = r.name;
+      const sz = document.createElement('span'); sz.className = 'sz';
+      sz.textContent = r.out ? fmtSize(r.orig) + ' ← ' + fmtSize(r.out.size) : fmtSize(r.orig);
+      div.append(nm, sz);
+      if (r.out){
+        const sv = document.createElement('span'); sv.className = 'saved';
+        const pct = Math.round((1 - r.out.size / r.orig) * 100);
+        sv.textContent = pct > 0 ? 'وفّر ' + pct + '%' : '';
+        const dl = document.createElement('button'); dl.textContent = 'تحميل';
+        dl.addEventListener('click', () => downloadBlob(r.out, r.outName));
+        div.append(sv, dl);
+      } else {
+        const rm = document.createElement('button'); rm.className = 'ord'; rm.textContent = '✕';
+        rm.addEventListener('click', () => { files.splice(i,1); renderList(); $('img-run').disabled = !files.length; });
+        div.append(rm);
+      }
+      listEl.appendChild(div);
+    });
+  }
+
+  function compressOne(file){
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(img.src);
+        const cv = document.createElement('canvas');
+        cv.width = img.naturalWidth; cv.height = img.naturalHeight;
+        cv.getContext('2d').drawImage(img, 0, 0);
+        let type = fmtEl.value === 'auto' ? file.type : fmtEl.value;
+        const quality = type === 'image/png' ? undefined : Number(qEl.value)/100;
+        cv.toBlob(b => {
+          if (!b) return reject(new Error('fail'));
+          let ext = type === 'image/png' ? '.png' : type === 'image/webp' ? '.webp' : '.jpg';
+          const base = file.name.replace(/\.[^.]+$/, '');
+          resolve({ name: file.name, orig: file.size, out: b, outName: base + '-مضغوطة' + ext });
+        }, type, quality);
+      };
+      img.onerror = () => { URL.revokeObjectURL(img.src); reject(new Error('load')); };
+      img.src = URL.createObjectURL(file);
+    });
+  }
+
+  $('img-run').addEventListener('click', async () => {
+    if (!files.length) return;
+    statusEl.textContent = 'جارٍ الضغط…'; statusEl.className = 'status';
+    results = [];
+    for (const f of files){
+      try { results.push(await compressOne(f)); }
+      catch(e){ results.push({ name: f.name, orig: f.size, out: null }); }
+    }
+    renderList();
+    const ok = results.filter(r => r.out);
+    statusEl.textContent = 'تم ضغط ' + ok.length + ' من ' + files.length + ' صورة.';
+    statusEl.className = 'status ok';
+    $('img-zip').disabled = !(ok.length > 1 && window.JSZip);
+  });
+
+  $('img-zip').addEventListener('click', async () => {
+    const ok = results.filter(r => r.out);
+    if (!ok.length || !window.JSZip) return;
+    const zip = new JSZip();
+    ok.forEach(r => zip.file(r.outName, r.out));
+    const blob = await zip.generateAsync({ type: 'blob' });
+    downloadBlob(blob, 'صور-مضغوطة.zip');
+  });
+
+  $('img-clear').addEventListener('click', () => {
+    files = []; results = []; input.value = '';
+    renderList();
+    $('img-run').disabled = true; $('img-zip').disabled = true;
+    statusEl.textContent = ''; statusEl.className = 'status';
+  });
+})();
+
+/* ---------------- PDF merge ---------------- */
+(function(){
+  const drop = $('pdf-drop'), input = $('pdf-input'),
+        listEl = $('pdf-list'), statusEl = $('pdf-status');
+  let files = [];
+
+  drop.addEventListener('click', () => input.click());
+  ['dragover','dragenter'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+  drop.addEventListener('drop', e => addFiles(e.dataTransfer.files));
+  input.addEventListener('change', () => addFiles(input.files));
+
+  function addFiles(fl){
+    for (const f of fl){
+      if (f.type === 'application/pdf' || /\.pdf$/i.test(f.name)) files.push(f);
+    }
+    renderList();
+    statusEl.textContent = files.length >= 2 ? files.length + ' ملفات جاهزة للدمج.' : 'أضف ملفين PDF على الأقل.';
+    statusEl.className = 'status';
+  }
+
+  function renderList(){
+    listEl.innerHTML = '';
+    files.forEach((f, i) => {
+      const div = document.createElement('div');
+      div.className = 'file-item';
+      const nm = document.createElement('span'); nm.className = 'nm';
+      nm.textContent = (i+1) + '. ' + f.name;
+      const sz = document.createElement('span'); sz.className = 'sz'; sz.textContent = fmtSize(f.size);
+      const up = document.createElement('button'); up.className = 'ord'; up.textContent = '↑';
+      const dn = document.createElement('button'); dn.className = 'ord'; dn.textContent = '↓';
+      const rm = document.createElement('button'); rm.className = 'ord'; rm.textContent = '✕';
+      up.disabled = i === 0; dn.disabled = i === files.length - 1;
+      up.addEventListener('click', () => { [files[i-1], files[i]] = [files[i], files[i-1]]; renderList(); });
+      dn.addEventListener('click', () => { [files[i+1], files[i]] = [files[i], files[i+1]]; renderList(); });
+      rm.addEventListener('click', () => { files.splice(i,1); renderList(); $('pdf-run').disabled = files.length < 2; });
+      div.append(nm, sz, up, dn, rm);
+      listEl.appendChild(div);
+    });
+    $('pdf-run').disabled = files.length < 2;
+  }
+
+  $('pdf-run').addEventListener('click', async () => {
+    if (files.length < 2) return;
+    if (!window.PDFLib){
+      statusEl.textContent = 'تعذّر تحميل مكتبة PDF. تحقق من اتصالك بالإنترنت وأعد تحميل الصفحة.';
+      statusEl.className = 'status err'; return;
+    }
+    statusEl.textContent = 'جارٍ الدمج…'; statusEl.className = 'status';
+    try {
+      const { PDFDocument } = window.PDFLib;
+      const merged = await PDFDocument.create();
+      let totalPages = 0;
+      for (const f of files){
+        const src = await PDFDocument.load(await f.arrayBuffer(), { ignoreEncryption: true });
+        const pages = await merged.copyPages(src, src.getPageIndices());
+        pages.forEach(p => merged.addPage(p));
+        totalPages += pages.length;
+      }
+      const bytes = await merged.save();
+      downloadBlob(new Blob([bytes], { type: 'application/pdf' }), 'ملف-مدمج.pdf');
+      statusEl.textContent = 'تم دمج ' + files.length + ' ملفات (' + totalPages + ' صفحة). بدأ التحميل.';
+      statusEl.className = 'status ok';
+    } catch(e){
+      statusEl.textContent = 'تعذّر الدمج. تأكد أن الملفات PDF سليمة وغير محمية بكلمة مرور.';
+      statusEl.className = 'status err';
+    }
+  });
+
+  $('pdf-clear').addEventListener('click', () => {
+    files = []; input.value = ''; renderList();
+    statusEl.textContent = ''; statusEl.className = 'status';
+  });
+})();
+
+/* ---------------- Arabic text fixer ---------------- */
+(function(){
+  const textEl = $('sp-text'), issuesEl = $('sp-issues'), statusEl = $('sp-status');
+  let pending = [];
+
+  const DICTIONARY = [
+    ['إنشاء الله', 'إن شاء الله'],
+    ['انشاء الله', 'إن شاء الله'],
+    ['إنشالله', 'إن شاء الله'],
+    ['انشالله', 'إن شاء الله'],
+    ['إن شاء لله', 'إن شاء الله'],
+    ['ان شاء لله', 'إن شاء الله'],
+    ['اللّه', 'الله'],
+    ['اللة', 'الله'],
+    ['هذة', 'هذه'],
+    ['كذالك', 'كذلك'],
+    ['ذالك', 'ذلك'],
+    ['شئ', 'شيء'],
+    ['جدا جدا', 'جدًا'],
+    ['مستحيل ان', 'مستحيل أن'],
+    ['الى', 'إلى'],
+    ['علي الاقل', 'على الأقل'],
+    ['علي الأقل', 'على الأقل'],
+    ['اكثر من', 'أكثر من'],
+    ['اهلا وسهلا', 'أهلًا وسهلًا'],
+    ['لا تقلق', 'لا تقلق']
+  ];
+  // rules: {id, label, find(text)->[{index,match,replace}]}
+
+  function scan(text){
+    const found = [];
+    // 1) dictionary
+    const dictHits = [];
+    DICTIONARY.forEach(([wrong, right]) => {
+      if (wrong === right) return;
+      let i = -1;
+      while ((i = text.indexOf(wrong, i + 1)) !== -1) dictHits.push({ wrong, right });
+    });
+    if (dictHits.length){
+      const counts = {};
+      dictHits.forEach(h => { const k = h.wrong + ' ← ' + h.right; counts[k] = (counts[k]||0) + 1; });
+      found.push({ id: 'dict', label: 'أخطاء إملائية شائعة: ' + Object.keys(counts).join('، '), count: dictHits.length });
+    }
+    // 2) tatweel
+    const tat = text.match(/ـ/g);
+    if (tat) found.push({ id: 'tatweel', label: 'حرف التطويل (ـ) الزائد', count: tat.length });
+    // 3) space before punctuation
+    const sp = text.match(/\s+[،؛؟!.,:]/g);
+    if (sp) found.push({ id: 'puncspace', label: 'مسافة قبل علامة ترقيم', count: sp.length });
+    // 4) repeated words
+    const rep = text.match(/(^|\s)(\S+)( \2)+(?=\s|$)/g);
+    if (rep) found.push({ id: 'repeat', label: 'كلمات مكررة متتالية', count: rep.length });
+    // 5) multiple spaces
+    const ms = text.match(/[^\S\n]{2,}/g);
+    if (ms) found.push({ id: 'spaces', label: 'مسافات زائدة متتالية', count: ms.length });
+    // 6) English punctuation between Arabic
+    const ep = text.match(/[\u0600-\u06FF],/g);
+    if (ep) found.push({ id: 'comma', label: 'فاصلة إنجليزية (,) بدل العربية (،)', count: ep.length });
+    const eq = text.match(/[\u0600-\u06FF]\?/g);
+    if (eq) found.push({ id: 'qmark', label: 'علامة استفهام إنجليزية (?) بدل العربية (؟)', count: eq.length });
+    return found;
+  }
+
+  function applyFixes(text){
+    let t = text;
+    if (pending.some(p => p.id === 'dict'))
+      DICTIONARY.forEach(([w, r]) => { if (w !== r) t = t.split(w).join(r); });
+    if (pending.some(p => p.id === 'tatweel')) t = t.replace(/ـ/g, '');
+    if (pending.some(p => p.id === 'comma')) t = t.replace(/([\u0600-\u06FF]),/g, '$1،');
+    if (pending.some(p => p.id === 'qmark')) t = t.replace(/([\u0600-\u06FF])\?/g, '$1؟');
+    if (pending.some(p => p.id === 'puncspace')) t = t.replace(/\s+([،؛؟!.,:])/g, '$1');
+    if (pending.some(p => p.id === 'repeat')) t = t.replace(/(^|\s)(\S+)( \2)+(?=\s|$)/g, '$1$2');
+    if (pending.some(p => p.id === 'spaces')) t = t.replace(/[^\S\n]{2,}/g, ' ');
+    return t;
+  }
+
+  function updateStats(){
+    const t = textEl.value.trim();
+    const words = t ? t.split(/\s+/).length : 0;
+    $('sp-words').textContent = 'الكلمات: ' + words;
+    $('sp-chars').textContent = 'الحروف: ' + textEl.value.length;
+    $('sp-stats').style.display = t ? 'flex' : 'none';
+  }
+  textEl.addEventListener('input', updateStats);
+
+  $('sp-check').addEventListener('click', () => {
+    const text = textEl.value;
+    if (!text.trim()){ statusEl.textContent = 'اكتب أو الصق نصًا أولًا.'; statusEl.className = 'status err'; return; }
+    pending = scan(text);
+    issuesEl.innerHTML = '';
+    if (!pending.length){
+      statusEl.textContent = 'النص سليم من الأخطاء التي تفحصها الأداة.';
+      statusEl.className = 'status ok';
+      $('sp-apply').disabled = true;
+      return;
+    }
+    pending.forEach(p => {
+      const div = document.createElement('div');
+      div.className = 'issue';
+      const c = document.createElement('span'); c.className = 'cnt'; c.textContent = p.count;
+      const l = document.createElement('span'); l.textContent = p.label;
+      div.append(c, l);
+      issuesEl.appendChild(div);
+    });
+    const total = pending.reduce((s, p) => s + p.count, 0);
+    statusEl.textContent = 'وُجد ' + total + ' ملاحظة. اضغط «طبّق التصحيحات» لتصحيحها.';
+    statusEl.className = 'status';
+    $('sp-apply').disabled = false;
+  });
+
+  $('sp-apply').addEventListener('click', () => {
+    textEl.value = applyFixes(textEl.value);
+    updateStats();
+    issuesEl.innerHTML = '';
+    pending = [];
+    $('sp-apply').disabled = true;
+    statusEl.textContent = 'تم تطبيق التصحيحات. راجع النص ثم انسخه.';
+    statusEl.className = 'status ok';
+  });
+
+  $('sp-copy').addEventListener('click', () => {
+    const t = textEl.value;
+    if (!t){ statusEl.textContent = 'لا يوجد نص لنسخه.'; statusEl.className = 'status err'; return; }
+    const done = () => { statusEl.textContent = 'تم نسخ النص.'; statusEl.className = 'status ok'; };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(done).catch(() => fallbackCopy(t, done));
+    } else fallbackCopy(t, done);
+  });
+  function fallbackCopy(t, done){
+    textEl.focus(); textEl.select();
+    try { document.execCommand('copy'); done(); }
+    catch(e){ statusEl.textContent = 'تعذّر النسخ التلقائي؛ حدّد النص وانسخه يدويًا.'; statusEl.className = 'status err'; }
+  }
+
+  $('sp-clear').addEventListener('click', () => {
+    textEl.value = ''; issuesEl.innerHTML = ''; pending = [];
+    $('sp-apply').disabled = true;
+    statusEl.textContent = ''; statusEl.className = 'status';
+    updateStats();
+  });
+})();
+</script>
+</body>
+</html>
