@@ -7,7 +7,7 @@
 <meta name="description" content="حوّل نصًا أو بطاقاتك إلى اختبار اختيار من متعدد، وجرّبه وشاهد نتيجتك.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="study.css">
+<link rel="stylesheet" href="study.css"><link rel="stylesheet" href="shell.css">
 </head>
 <body>
 <header class="site"><div class="wrap"><a class="logo" href="index.html">أدوات عربية</a><nav class="tools-nav"><a href="index.html#compress">ضغط الصور</a><a href="index.html#pdf">دمج PDF</a><a href="index.html#spell">تصحيح النصوص</a><a href="cv.html">السيرة الذاتية</a><a href="study.html" class="on">أدوات الدراسة</a></nav></div></header>
@@ -42,4 +42,5 @@ function show(){const box=$('qbox');
   box.querySelectorAll('.opt').forEach(x=>{x.dataset.done=1;if(q.opts[+x.dataset.i]===q.a)x.classList.add('right')});if(!ok)b.classList.add('wrong');
   $('nx').innerHTML='<div class="btn-row"><button class="btn btn-primary" id="nxb">'+(idx+1>=Q.length?'النتيجة':'التالي')+'</button></div>';$('nxb').onclick=()=>{idx++;show()}});}
 </script>
+<script src="shell.js"></script>
 </body></html>
