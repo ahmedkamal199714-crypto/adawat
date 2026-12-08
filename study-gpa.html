@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حساب المعدل الدراسي والتراكمي | أدوات عربية</title>
+<meta name="description" content="احسب معدل الفصل والمعدل التراكمي بنظام 4 أو 5، أو متوسط درجات المواد في المدرسة.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="study.css">
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="logo" href="index.html">أدوات عربية</a><nav class="tools-nav"><a href="index.html#compress">ضغط الصور</a><a href="index.html#pdf">دمج PDF</a><a href="index.html#spell">تصحيح النصوص</a><a href="cv.html">السيرة الذاتية</a><a href="study.html" class="on">أدوات الدراسة</a></nav></div></header>
+<div class="wrap"><div class="crumb"><a href="study.html">أدوات الدراسة للطلاب</a> ← حساب المعدل الدراسي والتراكمي</div>
+<div class="hero"><h1>حساب المعدل الدراسي والتراكمي</h1><p>احسب معدل الفصل والمعدل التراكمي بنظام 4 أو 5، أو متوسط درجات المواد في المدرسة.</p></div>
+<div class="panel"><div class="row"><div><label class="lbl" for="mode">نوع الحساب</label><select class="inp" id="mode"><option value="uni" selected>معدل جامعي (فصلي وتراكمي)</option><option value="school">متوسط درجات مدرسي (نسبة مئوية)</option></select></div><div id="scalewrap"><div><label class="lbl" for="scale">نظام الدرجات</label><select class="inp" id="scale"><option value="s5" selected>5.0 (A+ = 5)</option><option value="s4">4.0 (A+ = 4)</option><option value="us">4.0 أمريكي (A = 4، A- = 3.7…)</option></select></div></div></div>
+<div id="rows"></div><button class="btn btn-add" id="add">+ إضافة مادة</button>
+<div id="prev" style="margin-top:18px"><label class="lbl">المعدل التراكمي السابق <small>(اختياري، لحساب التراكمي)</small></label><div class="row"><div><input class="inp" id="pgpa" inputmode="decimal" placeholder="مثال: 4.12"></div><div><input class="inp" id="phrs" inputmode="numeric" placeholder="الساعات المنجزة سابقًا"></div></div></div>
+<div class="btn-row"><button class="btn btn-primary" id="go">احسب</button></div></div>
+<div class="out" id="out" style="display:none"></div><div id="act"></div>
+</div>
+<footer><div class="wrap"><p>أدوات عربية. مجانية، وتعمل داخل المتصفح.</p></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+<script src="study.js"></script>
+<script>
+const SC={s5:{max:5,g:{'A+':5,'A':4.75,'B+':4.5,'B':4,'C+':3.5,'C':3,'D+':2.5,'D':2,'F':1}},s4:{max:4,g:{'A+':4,'A':3.75,'B+':3.5,'B':3,'C+':2.5,'C':2,'D+':1.5,'D':1,'F':0}},us:{max:4,g:{'A':4,'A-':3.7,'B+':3.3,'B':3,'B-':2.7,'C+':2.3,'C':2,'C-':1.7,'D+':1.3,'D':1,'F':0}}};
+let rows=[{n:'',h:'3',g:'',w:''},{n:'',h:'3',g:'',w:''},{n:'',h:'3',g:'',w:''}];let cur={title:'المعدل',blocks:[]};bindActions($('act'),()=>cur);
+const num=v=>{v=String(v).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.').replace(',','.');return parseFloat(v)};
+function draw(){const m=$('mode').value,sc=SC[$('scale').value];$('scalewrap').style.display=m==='uni'?'block':'none';$('prev').style.display=m==='uni'?'block':'none';
+ $('rows').innerHTML=rows.map((r,i)=>'<div class="rrow"><div class="grid"><div><label class="lbl" style="margin-top:0">المادة</label><input class="inp" data-i="'+i+'" data-k="n" value="'+esc(r.n)+'"></div>'+
+  (m==='uni'?'<div><label class="lbl" style="margin-top:0">الساعات</label><input class="inp" data-i="'+i+'" data-k="h" inputmode="numeric" value="'+esc(r.h)+'"></div><div><label class="lbl" style="margin-top:0">التقدير</label><select class="inp" data-i="'+i+'" data-k="g"><option value="">—</option>'+Object.keys(sc.g).map(k=>'<option'+(r.g===k?' selected':'')+'>'+k+'</option>').join('')+'</select></div>':
+  '<div><label class="lbl" style="margin-top:0">الدرجة</label><input class="inp" data-i="'+i+'" data-k="g" inputmode="decimal" value="'+esc(r.g)+'"></div><div><label class="lbl" style="margin-top:0">من</label><input class="inp" data-i="'+i+'" data-k="w" inputmode="decimal" placeholder="100" value="'+esc(r.w)+'"></div>')+
+  '<div>'+(rows.length>1?'<button class="btn btn-sm btn-ghost" data-rm="'+i+'">حذف</button>':'')+'</div></div></div>').join('')}
+document.addEventListener('input',e=>{const d=e.target.dataset;if(d&&d.k){rows[+d.i][d.k]=e.target.value}});
+document.addEventListener('change',e=>{const d=e.target.dataset;if(d&&d.k&&e.target.tagName==='SELECT')rows[+d.i][d.k]=e.target.value;if(e.target.id==='mode'||e.target.id==='scale'){if(e.target.id==='mode')rows=rows.map(r=>({n:r.n,h:'3',g:'',w:''}));draw()}});
+$('rows').onclick=e=>{const b=e.target.closest('[data-rm]');if(b){rows.splice(+b.dataset.rm,1);draw()}};
+$('add').onclick=()=>{rows.push({n:'',h:'3',g:'',w:''});draw()};
+const cls=r=>r>=.9?'ممتاز':r>=.8?'جيد جدًا':r>=.7?'جيد':r>=.6?'مقبول':'ضعيف';
+$('go').onclick=()=>{const m=$('mode').value,o=$('out');o.style.display='block';const B=[];let h='';
+ if(m==='school'){const v=rows.filter(r=>r.g!==''&&!isNaN(num(r.g)));if(!v.length){o.innerHTML='<p>أدخل درجة مادة واحدة على الأقل.</p>';return}
+  let tot=0,mx=0;const T=[['المادة','الدرجة','من']];v.forEach(r=>{const w=num(r.w)||100,g=num(r.g);tot+=g;mx+=w;T.push([r.n||'—',String(g),String(w)])});
+  const pc=tot/mx*100;B.push({t:'h',x:'المواد'},{t:'table',rows:T},{t:'h',x:'النتيجة'},{t:'p',x:'المجموع: '+tot+' من '+mx},{t:'p',x:'النسبة المئوية: '+pc.toFixed(2)+'% ('+cls(pc/100)+')'});
+  h='<div class="big">'+pc.toFixed(2)+'%</div><p>'+tot+' من '+mx+' — '+cls(pc/100)+'</p>';}
+ else{const sc=SC[$('scale').value];const v=rows.filter(r=>r.g&&num(r.h)>0);if(!v.length){o.innerHTML='<p>أدخل مادة واحدة على الأقل بالساعات والتقدير.</p>';return}
+  let pts=0,hrs=0;const T=[['المادة','الساعات','التقدير','النقاط']];v.forEach(r=>{const hh=num(r.h),p=sc.g[r.g];pts+=hh*p;hrs+=hh;T.push([r.n||'—',String(hh),r.g,String(p)])});
+  const gpa=pts/hrs;B.push({t:'h',x:'مواد الفصل'},{t:'table',rows:T},{t:'h',x:'النتيجة'},{t:'p',x:'معدل الفصل: '+gpa.toFixed(2)+' من '+sc.max+' ('+cls(gpa/sc.max)+')'},{t:'p',x:'ساعات الفصل: '+hrs});
+  h='<div class="stats"><div><small>معدل الفصل</small><div class="big">'+gpa.toFixed(2)+'</div><small>من '+sc.max+' — '+cls(gpa/sc.max)+'</small></div>';
+  const pg=num($('pgpa').value),ph=num($('phrs').value);
+  if(!isNaN(pg)&&ph>0){const cg=(pg*ph+pts)/(ph+hrs);B.push({t:'p',x:'المعدل التراكمي: '+cg.toFixed(2)+' من '+sc.max+' ('+cls(cg/sc.max)+') بعد '+(ph+hrs)+' ساعة'});h+='<div><small>المعدل التراكمي</small><div class="big">'+cg.toFixed(2)+'</div><small>بعد '+(ph+hrs)+' ساعة</small></div>';}
+  h+='</div>';}
+ cur={title:'حساب المعدل',blocks:B};o.innerHTML=h;};
+draw();
+</script>
+</body></html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>استخراج النصوص من الصور وملفات PDF | أدوات عربية</title>
+<meta name="description" content="ارفع صورة أو ملف PDF واستخرج النص العربي أو الإنجليزي، على جهازك بدون رفع الملفات.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="study.css">
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="logo" href="index.html">أدوات عربية</a><nav class="tools-nav"><a href="index.html#compress">ضغط الصور</a><a href="index.html#pdf">دمج PDF</a><a href="index.html#spell">تصحيح النصوص</a><a href="cv.html">السيرة الذاتية</a><a href="study.html" class="on">أدوات الدراسة</a></nav></div></header>
+<div class="wrap"><div class="crumb"><a href="study.html">أدوات الدراسة للطلاب</a> ← استخراج النصوص من الصور وPDF</div>
+<div class="hero"><h1>استخراج النصوص من الصور وPDF</h1><p>ارفع صورة أو ملف PDF واستخرج النص العربي أو الإنجليزي، على جهازك بدون رفع الملفات.</p></div>
+<div class="panel"><div class="drop" id="drop"><b>اسحب صورة أو ملف PDF هنا أو اضغط للاختيار</b><span>JPG أو PNG أو WebP أو PDF (حتى 15 صفحة)</span></div><input type="file" id="fi" accept="image/*,application/pdf" style="display:none">
+<div class="row"><div><label class="lbl" for="lang">لغة النص</label><select class="inp" id="lang"><option value="ara+eng" selected>عربي وإنجليزي</option><option value="ara">عربي</option><option value="eng">إنجليزي</option></select></div></div>
+<div class="btn-row"><button class="btn btn-primary" id="go" disabled>استخرج النص</button></div><div class="status" id="st"></div>
+<div class="pbar" id="pb" style="display:none"><i id="pf" style="width:0"></i></div>
+<label class="lbl" for="res">النص المستخرج <small>(يمكنك تعديله)</small></label><textarea class="inp" id="res" style="min-height:240px"></textarea></div>
+<div class="note">أول استخراج يحمّل ملفات اللغة (نحو 2 إلى 5 ميغابايت) فقد يستغرق قليلًا. الملفات لا تُرفع لأي خادم، لكن الدقة تتأثر بوضوح الصورة. ملفات PDF التي فيها نص حقيقي تُقرأ مباشرة وبدقة كاملة.</div><div id="act"></div>
+</div>
+<footer><div class="wrap"><p>أدوات عربية. مجانية، وتعمل داخل المتصفح.</p></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+<script src="study.js"></script>
+<script>
+let file=null;bindActions($('act'),()=>({title:'نص مستخرج',blocks:$('res').value.split(/\n+/).filter(l=>l.trim()).map(x=>({t:'p',x}))}));
+const drop=$('drop'),fi=$('fi');drop.onclick=()=>fi.click();
+['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
+function setFile(f){if(!f)return;file=f;$('go').disabled=false;$('st').className='status';$('st').textContent='الملف: '+f.name}
+drop.addEventListener('drop',e=>setFile(e.dataTransfer.files[0]));fi.onchange=()=>setFile(fi.files[0]);
+function load(src){return new Promise((res,rej)=>{if(document.querySelector('script[src="'+src+'"]'))return res();const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('load '+src));document.head.appendChild(s)})}
+const prog=(p,t)=>{$('pb').style.display='block';$('pf').style.width=Math.round(p*100)+'%';if(t)$('st').textContent=t};
+async function ocrCanvasOrImg(src,worker){const r=await worker.recognize(src);return r.data.text}
+$('go').onclick=async()=>{if(!file)return;const st=$('st');$('go').disabled=true;st.className='status';$('res').value='';
+ try{
+  await load('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
+  let out=[];const isPdf=file.type==='application/pdf'||/\.pdf$/i.test(file.name);let worker=null;
+  const getWorker=async()=>{if(worker)return worker;prog(.02,'جارٍ تحميل نموذج اللغة…');worker=await Tesseract.createWorker($('lang').value,1,{logger:m=>{if(m.status==='recognizing text')prog(m.progress,'جارٍ قراءة النص…')}});return worker};
+  if(isPdf){
+   await load('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+   const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;const n=Math.min(pdf.numPages,15);
+   for(let i=1;i<=n;i++){st.textContent='صفحة '+i+' من '+n+'…';const pg=await pdf.getPage(i);const tc=await pg.getTextContent();
+    let txt=tc.items.map(x=>x.str).join(' ').replace(/\s+/g,' ').trim();
+    if(txt.length<30){const vp=pg.getViewport({scale:2.2}),cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;txt=(await ocrCanvasOrImg(cv,await getWorker())).trim()}
+    out.push(txt);$('res').value=out.join('\n\n');}
+   if(pdf.numPages>n)out.push('(تمت قراءة أول '+n+' صفحة فقط)');
+  }else{const w=await getWorker();out.push((await ocrCanvasOrImg(file,w)).trim())}
+  if(worker)await worker.terminate();
+  $('res').value=out.join('\n\n').trim();$('pb').style.display='none';
+  st.className=$('res').value?'status ok':'status err';st.textContent=$('res').value?'تم استخراج النص. راجعه وصحّح أي خطأ.':'لم أجد نصًا في الملف.';
+ }catch(e){console.error(e);$('pb').style.display='none';st.className='status err';st.textContent='تعذّر الاستخراج. تأكد من اتصالك بالإنترنت وأعد المحاولة.'}
+ $('go').disabled=false;};
+</script>
+</body></html>

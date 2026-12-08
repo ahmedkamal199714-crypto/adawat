@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إنشاء جدول وخطة للمذاكرة | أدوات عربية</title>
+<meta name="description" content="أدخل موادك وتواريخ الاختبارات وساعاتك اليومية، ويوزّع لك الجدول يومًا بيوم.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="study.css">
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="logo" href="index.html">أدوات عربية</a><nav class="tools-nav"><a href="index.html#compress">ضغط الصور</a><a href="index.html#pdf">دمج PDF</a><a href="index.html#spell">تصحيح النصوص</a><a href="cv.html">السيرة الذاتية</a><a href="study.html" class="on">أدوات الدراسة</a></nav></div></header>
+<div class="wrap"><div class="crumb"><a href="study.html">أدوات الدراسة للطلاب</a> ← جدول وخطة للمذاكرة</div>
+<div class="hero"><h1>جدول وخطة للمذاكرة</h1><p>أدخل موادك وتواريخ الاختبارات وساعاتك اليومية، ويوزّع لك الجدول يومًا بيوم.</p></div>
+<div class="panel"><div id="subs"></div><button class="btn btn-add" id="add">+ إضافة مادة</button>
+<div class="row" style="margin-top:6px"><div><label class="lbl" for="hpd">ساعات المذاكرة المتاحة يوميًا</label><input class="inp" id="hpd" inputmode="decimal" value="3"></div><div><label class="lbl" for="start">يبدأ من</label><input class="inp" type="date" id="start"></div></div>
+<label class="lbl">أيام المذاكرة</label><div id="days"></div>
+<div class="btn-row"><button class="btn btn-primary" id="go">أنشئ الجدول</button></div><div class="status" id="st"></div></div>
+<div class="note">كل مادة تحصل على ساعات حسب صعوبتها وقرب اختبارها. يوم الاختبار نفسه لا يُجدول فيه مذاكرة لتلك المادة. الساعات المطلوبة الافتراضية = 6 × درجة الصعوبة، ويمكنك تغييرها.</div>
+<div class="out" id="out" style="display:none"></div><div id="act"></div>
+</div>
+<footer><div class="wrap"><p>أدوات عربية. مجانية، وتعمل داخل المتصفح.</p></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+<script src="study.js"></script>
+<script>
+const DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];let subs=[{n:'',d:'',df:'2',h:'12'},{n:'',d:'',df:'2',h:'12'}];let cur={title:'خطة المذاكرة',blocks:[]};bindActions($('act'),()=>cur);
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+$('start').value=iso(new Date());
+$('days').innerHTML=DN.map((n,i)=>'<label class="chk"><input type="checkbox" data-d="'+i+'" '+(i===5?'':'checked')+'>'+n+'</label>').join('');
+function draw(){$('subs').innerHTML=subs.map((s,i)=>'<div class="rrow"><div class="grid" style="grid-template-columns:2fr 1.3fr 1fr 1fr auto"><div><label class="lbl" style="margin-top:0">المادة</label><input class="inp" data-i="'+i+'" data-k="n" value="'+esc(s.n)+'"></div><div><label class="lbl" style="margin-top:0">تاريخ الاختبار</label><input class="inp" type="date" data-i="'+i+'" data-k="d" value="'+s.d+'"></div><div><label class="lbl" style="margin-top:0">الصعوبة</label><select class="inp" data-i="'+i+'" data-k="df">'+[['1','سهلة'],['2','متوسطة'],['3','صعبة']].map(([k,l])=>'<option value="'+k+'"'+(s.df===k?' selected':'')+'>'+l+'</option>').join('')+'</select></div><div><label class="lbl" style="margin-top:0">ساعات مطلوبة</label><input class="inp" inputmode="decimal" data-i="'+i+'" data-k="h" value="'+s.h+'"></div><div>'+(subs.length>1?'<button class="btn btn-sm btn-ghost" data-rm="'+i+'">حذف</button>':'')+'</div></div></div>').join('')}
+document.addEventListener('input',e=>{const d=e.target.dataset;if(d&&d.k)subs[+d.i][d.k]=e.target.value});
+document.addEventListener('change',e=>{const d=e.target.dataset;if(d&&d.k){subs[+d.i][d.k]=e.target.value;if(d.k==='df'){subs[+d.i].h=String(6*+e.target.value);draw()}}});
+$('subs').onclick=e=>{const b=e.target.closest('[data-rm]');if(b){subs.splice(+b.dataset.rm,1);draw()}};$('add').onclick=()=>{subs.push({n:'',d:'',df:'2',h:'12'});draw()};
+const fmt=d=>d.toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long'});
+$('go').onclick=()=>{const st=$('st'),hpd=parseFloat(String($('hpd').value).replace(',','.')),act=[...document.querySelectorAll('[data-d]')].filter(c=>c.checked).map(c=>+c.dataset.d);
+ const S=subs.filter(s=>s.n.trim()&&s.d).map(s=>({n:s.n.trim(),d:new Date(s.d+'T00:00:00'),need:Math.max(1,parseFloat(String(s.h).replace(',','.'))||6*+s.df),left:0}));
+ const start=new Date($('start').value+'T00:00:00');
+ if(!S.length||!(hpd>0)||!act.length||isNaN(start)){st.className='status err';st.textContent='أدخل مادة واحدة على الأقل بتاريخ اختبارها، والساعات اليومية، ويومًا واحدًا على الأقل.';return}
+ S.forEach(s=>s.left=s.need);const last=new Date(Math.max(...S.map(s=>s.d)));const days=[];
+ for(let d=new Date(start);d<last;d.setDate(d.getDate()+1))if(act.includes(d.getDay()))days.push(new Date(d));
+ const avail=s=>days.filter(d=>d<s.d).length;const plan=[];
+ days.forEach(d=>{let slots=Math.floor(hpd*2);const got={};while(slots-->0){const c=S.filter(s=>s.left>0&&d<s.d);if(!c.length)break;
+   c.sort((a,b)=>{const ra=a.left/Math.max(1,days.filter(x=>x>=d&&x<a.d).length),rb=b.left/Math.max(1,days.filter(x=>x>=d&&x<b.d).length);return rb-ra||a.d-b.d});
+   const s=c[0];s.left-=.5;got[s.n]=(got[s.n]||0)+.5}
+  if(Object.keys(got).length)plan.push([d,got])});
+ const short=S.filter(s=>s.left>0.01);const T=[['اليوم','المواد وعدد الساعات']];
+ plan.forEach(([d,g])=>T.push([fmt(d),Object.entries(g).map(([n,h])=>n+' ('+h+' س)').join('، ')]));
+ const B=[{t:'h',x:'الجدول'},{t:'table',rows:T},{t:'h',x:'الاختبارات'},...S.map(s=>({t:'li',x:s.n+': '+fmt(s.d)}))];
+ if(short.length)B.push({t:'h',x:'تنبيه'},...short.map(s=>({t:'p',x:'«'+s.n+'» ينقصها '+s.left.toFixed(1)+' ساعة لعدم كفاية الأيام. زد الساعات اليومية أو أضف أيامًا.'})));
+ cur={title:'خطة المذاكرة',blocks:B};
+ $('out').style.display='block';$('out').innerHTML='<h3>الجدول</h3><table class="tbl"><thead><tr><th>اليوم</th><th>المواد</th></tr></thead><tbody>'+plan.map(([d,g])=>'<tr><td style="white-space:nowrap">'+esc(fmt(d))+'</td><td>'+esc(Object.entries(g).map(([n,h])=>n+' ('+h+' س)').join('، '))+'</td></tr>').join('')+'</tbody></table>'+(short.length?'<p style="color:#a3401f;margin-top:10px">'+short.map(s=>'«'+esc(s.n)+'» ينقصها '+s.left.toFixed(1)+' ساعة. زد الساعات اليومية أو أضف أيامًا.').join('<br>')+'</p>':'');
+ st.className='status ok';st.textContent='تم توزيع '+plan.length+' يوم مذاكرة.';};
+draw();
+</script>
+</body></html>

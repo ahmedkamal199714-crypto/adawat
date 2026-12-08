@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إنشاء أسئلة مراجعة من أي نص | أدوات عربية</title>
+<meta name="description" content="يحوّل نص الدرس إلى أسئلة تعريف وأسئلة أكمل الفراغ مع الإجابات.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="study.css">
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="logo" href="index.html">أدوات عربية</a><nav class="tools-nav"><a href="index.html#compress">ضغط الصور</a><a href="index.html#pdf">دمج PDF</a><a href="index.html#spell">تصحيح النصوص</a><a href="cv.html">السيرة الذاتية</a><a href="study.html" class="on">أدوات الدراسة</a></nav></div></header>
+<div class="wrap"><div class="crumb"><a href="study.html">أدوات الدراسة للطلاب</a> ← إنشاء أسئلة مراجعة</div>
+<div class="hero"><h1>إنشاء أسئلة مراجعة</h1><p>يحوّل نص الدرس إلى أسئلة تعريف وأسئلة أكمل الفراغ مع الإجابات.</p></div>
+<div class="panel"><label class="lbl" for="src">النص</label><textarea class="inp" id="src" placeholder="الصق نص الدرس هنا…"></textarea>
+<div style="margin-top:8px"><label class="btn btn-sm btn-ghost" style="display:inline-block;cursor:pointer">رفع ملف نصي (.txt)<input type="file" id="txtfile" accept=".txt,text/plain" style="display:none"></label></div><div class="row"><div><label class="lbl" for="stage">المرحلة الدراسية</label><select class="inp" id="stage"><option value="primary">ابتدائي</option><option value="middle">متوسط</option><option value="high" selected>ثانوي</option><option value="uni">جامعي</option></select></div><div><label class="lbl" for="diff">مستوى الصعوبة</label><select class="inp" id="diff"><option value="easy">سهل</option><option value="med" selected>متوسط</option><option value="hard">صعب</option></select></div><div><label class="lbl" for="cnt">عدد الأسئلة</label><select class="inp" id="cnt"><option value="5">5</option><option value="10" selected>10</option><option value="15">15</option><option value="20">20</option></select></div></div><div class="btn-row"><button class="btn btn-primary" id="go">أنشئ الأسئلة</button></div><div class="status" id="st"></div></div><div class="note">المرحلة تحدد طول الجمل المستخدمة، والصعوبة تغيّر نوع الأسئلة: سهل (مع اقتراحات للإجابة)، متوسط، صعب (فراغان أو طلب شرح).</div><div class="note">هذه نسخة أساسية تعمل على جهازك بدون ذكاء اصطناعي: تعتمد على تحليل النص (تكرار الكلمات وأنماط التعريف). النتيجة مساعدة للمذاكرة وليست بجودة نموذج ذكاء اصطناعي، فراجعها قبل الاعتماد عليها.</div><div class="out" id="out" style="display:none"></div><div id="act"></div>
+</div>
+<footer><div class="wrap"><p>أدوات عربية. مجانية، وتعمل داخل المتصفح.</p></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+<script src="study.js"></script>
+<script>
+loadTextFile($('txtfile'),$('src'));let cur={title:'أسئلة المراجعة',blocks:[]};bindActions($('act'),()=>cur);
+$('go').onclick=()=>{const t=$('src').value.trim(),st=$('st');
+ if(t.length<120){st.className='status err';st.textContent='النص قصير جدًا لإنشاء أسئلة.';return}
+ const qs=genQuestions(t,{count:+$('cnt').value,diff:$('diff').value,stage:$('stage').value});
+ if(!qs.length){st.className='status err';st.textContent='لم أستطع إنشاء أسئلة من هذا النص. جرّب نصًا أطول أو بجمل كاملة.';return}
+ const B=[{t:'h',x:'الأسئلة'}];qs.forEach((q,i)=>B.push({t:'qa',q:(i+1)+'. '+q.q+(q.hint?'  [اختر من: '+q.hint+']':''),a:''}));
+ B.push({t:'h',x:'الإجابات'});qs.forEach((q,i)=>B.push({t:'p',x:(i+1)+'. '+q.a}));
+ cur={title:'أسئلة المراجعة',blocks:B};
+ $('out').style.display='block';$('out').innerHTML='<h3>الأسئلة ('+qs.length+')</h3>'+qs.map((q,i)=>'<div class="qa"><b>'+(i+1)+'. '+esc(q.q)+'</b>'+(q.hint?'<span>اختر من: '+esc(q.hint)+'</span>':'')+'<details><summary style="cursor:pointer;color:#a3401f">الإجابة</summary><span>'+esc(q.a)+'</span></details></div>').join('');
+ st.className='status ok';st.textContent='تم.';};
+</script>
+</body></html>

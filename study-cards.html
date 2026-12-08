@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بطاقات المذاكرة سؤال وجواب | أدوات عربية</title>
+<meta name="description" content="أنشئ بطاقات سؤال وجواب، أو ولّدها من نص، ثم ذاكرها بالقلب والمراجعة.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="study.css">
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="logo" href="index.html">أدوات عربية</a><nav class="tools-nav"><a href="index.html#compress">ضغط الصور</a><a href="index.html#pdf">دمج PDF</a><a href="index.html#spell">تصحيح النصوص</a><a href="cv.html">السيرة الذاتية</a><a href="study.html" class="on">أدوات الدراسة</a></nav></div></header>
+<div class="wrap"><div class="crumb"><a href="study.html">أدوات الدراسة للطلاب</a> ← بطاقات المذاكرة</div>
+<div class="hero"><h1>بطاقات المذاكرة</h1><p>أنشئ بطاقات سؤال وجواب، أو ولّدها من نص، ثم ذاكرها بالقلب والمراجعة.</p></div>
+<div class="panel">
+<h2 style="font-family:Amiri,serif;font-size:24px;border-bottom:1px solid #1f1d19">المذاكرة</h2>
+<div id="study"></div>
+<h2 style="font-family:Amiri,serif;font-size:24px;border-bottom:1px solid #1f1d19;margin-top:30px">إضافة بطاقة</h2>
+<div class="row"><div><label class="lbl" for="nq">السؤال</label><textarea class="inp" id="nq" style="min-height:70px"></textarea></div><div><label class="lbl" for="na">الجواب</label><textarea class="inp" id="na" style="min-height:70px"></textarea></div></div>
+<div class="btn-row"><button class="btn btn-primary" id="add">أضف البطاقة</button></div>
+<h2 style="font-family:Amiri,serif;font-size:24px;border-bottom:1px solid #1f1d19;margin-top:30px">توليد من نص أو استيراد</h2>
+<label class="lbl" for="src">الصق نصًا (لتوليد بطاقات من التعريفات) أو قائمة بصيغة «سؤال :: جواب» في كل سطر</label><textarea class="inp" id="src" style="min-height:120px"></textarea>
+<div class="btn-row"><button class="btn" id="gen">ولّد / استورد</button></div><div class="status" id="st"></div>
+<h2 style="font-family:Amiri,serif;font-size:24px;border-bottom:1px solid #1f1d19;margin-top:30px">كل البطاقات <span id="cnt" style="font-size:16px;color:#6a6455"></span></h2><div id="list"></div><div id="act"></div>
+<div class="btn-row"><button class="btn btn-sm btn-ghost" id="clear">حذف كل البطاقات</button></div></div><div class="note">البطاقات تُحفظ في متصفحك فقط، ويمكن استخدامها في صفحة الاختبارات.</div>
+</div>
+<footer><div class="wrap"><p>أدوات عربية. مجانية، وتعمل داخل المتصفح.</p></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+<script src="study.js"></script>
+<script>
+const KEY='adawat_cards_v1';let cards=[];try{cards=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(cards))}catch(e){}};
+bindActions($('act'),()=>({title:'بطاقات المذاكرة',blocks:cards.map(c=>({t:'qa',q:c.q,a:c.a}))}));
+let deck=[],di=0,flip=false,known=0;
+function render(){
+ $('cnt').textContent='('+cards.length+')';
+ $('list').innerHTML=cards.length?'<table class="tbl"><tbody>'+cards.map((c,i)=>'<tr><td>'+esc(c.q)+'</td><td>'+esc(c.a)+'</td><td><button class="btn btn-sm btn-ghost" data-del="'+i+'">حذف</button></td></tr>').join('')+'</tbody></table>':'<p style="color:#6a6455">لا توجد بطاقات بعد.</p>';
+ const s=$('study');
+ if(!cards.length){s.innerHTML='<p style="color:#6a6455;margin-top:8px">أضف بطاقات لتبدأ المذاكرة.</p>';return}
+ if(!deck.length){s.innerHTML='<div class="btn-row"><button class="btn btn-primary" id="start">ابدأ المذاكرة ('+cards.length+' بطاقة)</button></div>';$('start').onclick=()=>{deck=shuffle(cards);di=0;flip=false;known=0;render()};return}
+ if(di>=deck.length){s.innerHTML='<div class="big">'+known+' / '+deck.length+'</div><p>بطاقات عرفتها.</p><div class="btn-row"><button class="btn" id="redo">ذاكر من جديد</button></div>';$('redo').onclick=()=>{deck=[];render()};return}
+ const c=deck[di];
+ s.innerHTML='<div class="pbar"><i style="width:'+(di/deck.length*100)+'%"></i></div><p style="font-size:14px;color:#6a6455">بطاقة '+(di+1)+' من '+deck.length+' — اضغط على البطاقة لقلبها</p><div class="card3d'+(flip?' back':'')+'" id="card">'+esc(flip?c.a:c.q)+'</div>'+(flip?'<div class="btn-row"><button class="btn btn-primary" id="kn">عرفتها</button><button class="btn" id="unk">لم أعرفها</button></div>':'');
+ $('card').onclick=()=>{flip=!flip;render()};
+ if(flip){$('kn').onclick=()=>{known++;di++;flip=false;render()};$('unk').onclick=()=>{di++;flip=false;render()}}
+}
+$('add').onclick=()=>{const q=$('nq').value.trim(),a=$('na').value.trim();if(!q||!a){$('st').className='status err';$('st').textContent='اكتب السؤال والجواب.';return}cards.push({q,a});save();$('nq').value='';$('na').value='';$('st').className='status ok';$('st').textContent='أُضيفت البطاقة.';deck=[];render()};
+$('gen').onclick=()=>{const t=$('src').value.trim(),st=$('st');if(!t)return;let add=[];
+ const pairs=t.split(/\n/).map(l=>l.split(/\s*(?:::|\t)\s*/)).filter(p=>p.length===2&&p[0]&&p[1]);
+ if(pairs.length>=1&&pairs.length>=t.split(/\n/).filter(Boolean).length/2)add=pairs.map(p=>({q:p[0].trim(),a:p[1].trim()}));
+ else{definitions(t).forEach(d=>add.push({q:'ما المقصود بـ «'+d.term+'»؟',a:d.def}));
+  genQuestions(t,{count:8,diff:'med',stage:'high'}).filter(q=>q.kind==='blank').forEach(q=>add.push({q:q.q,a:q.a}))}
+ if(!add.length){st.className='status err';st.textContent='لم أجد ما أحوّله لبطاقات. جرّب صيغة «سؤال :: جواب».';return}
+ cards.push(...add);save();deck=[];render();st.className='status ok';st.textContent='أُضيفت '+add.length+' بطاقة.'};
+$('list').onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;cards.splice(+b.dataset.del,1);save();deck=[];render()};
+$('clear').onclick=()=>{if(cards.length&&confirm('حذف كل البطاقات؟')){cards=[];save();deck=[];render()}};
+render();
+</script>
+</body></html>

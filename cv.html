@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إنشاء سيرة ذاتية (CV) مجانًا بالعربية والإنجليزية | أدوات عربية</title>
+<meta name="description" content="أنشئ سيرتك الذاتية بالعربية أو الإنجليزية في دقائق: نموذج خطوة بخطوة، معاينة مباشرة، عدة قوالب، وتحميل PDF أو Word. بياناتك تبقى على جهازك.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4f0e6;--paper2:#ebe5d6;--ink:#1f1d19;--muted:#6a6455;--rule:#cdc5b1;--accent:#a3401f;--ok:#3f6b3a;--err:#a3401f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;background:var(--paper);color:var(--ink);line-height:1.8;font-size:16px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+header.site{border-bottom:2px solid var(--ink)}
+header.site .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding-top:18px;padding-bottom:12px;flex-wrap:wrap}
+.logo{font-family:'Amiri',serif;font-size:30px;font-weight:700;text-decoration:none;line-height:1.2}
+nav.tools-nav{display:flex;gap:20px;flex-wrap:wrap}
+nav.tools-nav a{font-size:14px;text-decoration:none;color:var(--muted);border-bottom:1px solid transparent}
+nav.tools-nav a:hover,nav.tools-nav a.on{color:var(--accent);border-bottom-color:var(--accent)}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding:30px 0 14px}
+.top h1{font-family:'Amiri',serif;font-size:36px;line-height:1.3}
+.top p{color:var(--muted);font-size:14.5px;max-width:560px}
+.langsw{display:flex;gap:6px;align-items:center;font-size:13.5px;color:var(--muted)}
+.langsw button,.seg button{font-family:inherit;font-size:13.5px;border:1px solid var(--ink);background:transparent;padding:3px 12px;cursor:pointer;color:var(--ink)}
+.langsw button.on,.seg button.on{background:var(--ink);color:var(--paper)}
+
+/* progress */
+.steps{display:flex;gap:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:10px 0 24px;overflow-x:auto;scrollbar-width:none}
+.steps::-webkit-scrollbar{display:none}
+.steps button{flex:1;min-width:132px;font-family:inherit;font-size:13px;background:none;border:none;border-inline-end:1px solid var(--rule);padding:8px 8px 7px;cursor:pointer;color:var(--muted);text-align:start;white-space:nowrap}
+.steps button:last-child{border-inline-end:none}
+.steps button b{font-family:'Amiri',serif;font-size:18px;color:var(--muted);margin-inline-end:6px}
+.steps button.on{color:var(--ink);font-weight:600;box-shadow:inset 0 -3px 0 var(--accent)}
+.steps button.on b{color:var(--accent)}
+.steps button.done b{color:var(--ok)}
+.pbar{height:3px;background:var(--rule);margin:-24px 0 24px}
+.pbar i{display:block;height:100%;background:var(--accent);transition:width .25s}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:36px;align-items:start}
+.formcol{min-width:0}
+.stepttl{font-family:'Amiri',serif;font-size:28px;border-bottom:1px solid var(--ink);padding-bottom:6px;margin-bottom:6px;line-height:1.3}
+.stepsub{font-size:13.5px;color:var(--muted);margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.grid .full{grid-column:1/-1}
+label.lbl{display:block;font-size:14px;font-weight:600;margin:14px 0 4px}
+label.lbl i.req{color:var(--accent);font-style:normal;margin-inline-start:4px}
+label.lbl small{font-weight:400;color:var(--muted);margin-inline-start:6px}
+.inp{width:100%;border:1px solid var(--ink);border-radius:0;background:#fbf9f3;font-family:inherit;font-size:15.5px;color:var(--ink);padding:8px 11px;outline:none}
+.inp:focus{outline:2px solid var(--accent);outline-offset:1px}
+.inp.bad{border-color:var(--err);background:#fbece6}
+textarea.inp{min-height:92px;resize:vertical;line-height:1.8}
+.errmsg{color:var(--err);font-size:13px;margin-top:4px;display:none}
+.bad+.errmsg{display:block}
+.entry-card{border:1px solid var(--rule);background:#faf7ef;padding:4px 16px 16px;margin-top:16px;position:relative}
+.entry-card .hd{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.entry-card .hd b{font-family:'Amiri',serif;font-size:19px;color:var(--accent)}
+.chk{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px;cursor:pointer}
+.chk input{accent-color:var(--accent);width:16px;height:16px}
+.btn{font-family:inherit;font-size:15px;font-weight:600;border:1px solid var(--ink);border-radius:0;padding:9px 22px;cursor:pointer;background:transparent;color:var(--ink)}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--accent);border-color:var(--accent)}
+.btn-sm{font-size:13px;padding:3px 12px}
+.btn-ghost{border-color:var(--rule);color:var(--muted)}
+.btn-add{border-style:dashed;margin-top:16px;width:100%}
+.btn:disabled{opacity:.4;cursor:wait}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:28px;padding-top:16px;border-top:1px solid var(--rule)}
+.photo-row{display:flex;gap:14px;align-items:center;margin-top:6px}
+.photo-row img{width:76px;height:96px;object-fit:cover;border:1px solid var(--ink)}
+.photo-row .ph{width:76px;height:96px;border:1px dashed var(--ink);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted);text-align:center;background:var(--paper2)}
+.notice{border-inline-start:3px solid var(--accent);padding:2px 12px;font-size:13.5px;color:var(--muted);margin-top:14px}
+.warn{background:#fbece6;border:1px solid var(--err);padding:8px 12px;font-size:14px;margin-top:12px;display:none}
+.review-list{list-style:none;border-top:1px solid var(--rule);margin-top:10px}
+.review-list li{display:flex;justify-content:space-between;border-bottom:1px solid var(--rule);padding:7px 2px;font-size:14.5px}
+.review-list .y{color:var(--ok);font-weight:600}.review-list .n{color:var(--muted)}
+.dl{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.status{font-size:14px;color:var(--muted);margin-top:10px;min-height:22px}
+.status.ok{color:var(--ok)}.status.err{color:var(--err)}
+
+/* preview column */
+.prevcol{position:sticky;top:12px;min-width:0}
+.pbarctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:10px;font-size:13px}
+.pbarctl select{font-family:inherit;font-size:13.5px;border:1px solid var(--ink);background:#fbf9f3;padding:3px 6px;border-radius:0}
+.sw{display:flex;gap:5px}
+.sw button{width:20px;height:20px;border:1px solid var(--ink);cursor:pointer;padding:0}
+.sw button.on{outline:2px solid var(--ink);outline-offset:2px}
+.pcount{margin-inline-start:auto;color:var(--muted)}
+.sheetbox{background:#d9d3c3;padding:12px;overflow:hidden;max-height:calc(100vh - 150px);overflow-y:auto}
+.sheetwrap{direction:ltr;position:relative;margin:0 auto;box-shadow:0 0 0 1px #b9b2a0}
+.sheetin{transform-origin:top left;width:794px;position:absolute;top:0;left:0}
+.mtabs{display:none}
+
+/* ===== CV document ===== */
+.cv{width:794px;background:#fff;color:#1b1b1b;font-family:'IBM Plex Sans Arabic','Segoe UI',Arial,sans-serif;font-size:13.5px;line-height:1.65;text-align:start}
+.cv *{box-sizing:border-box}
+.cv h1,.cv h2{font-weight:700}
+.cv .entry{margin-bottom:11px}
+.cv .e-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.cv .e-top b{font-weight:600;font-size:14.5px}
+.cv .e-date{font-size:12.5px;color:#666;white-space:nowrap}
+.cv .e-sub{color:#444;font-size:13px}
+.cv .e-desc{font-size:13px;color:#333;margin-top:2px}
+.cv .e-desc .li{display:flex;gap:7px}.cv .e-desc .li:before{content:'•';flex:none}.cv[lang=en] .sec-h{letter-spacing:.04em}
+.cv .e-desc p{margin:0}
+.cv .sec{margin-bottom:16px}
+.cv .chips{display:flex;flex-wrap:wrap;gap:4px 6px}
+.cv .chip{border:1px solid #c9c9c9;padding:0 9px;font-size:12.5px;line-height:1.7}
+.cv .grp{margin-bottom:6px}
+.cv .grp .gl{font-size:12px;color:#666;font-weight:600}
+.cv .photo{width:112px;height:140px;object-fit:cover;display:block}
+.cv ul.plain{list-style:none;margin:0;padding:0}
+.cv .kv{margin-bottom:6px}
+.cv .kv .k{font-size:11.5px;opacity:.7;display:block;line-height:1.4}
+.cv .kv .v{font-size:13px;word-break:break-word;display:block}
+/* classic */
+.tpl-classic{padding:44px 52px}
+.tpl-classic .head{display:flex;gap:22px;align-items:flex-start;justify-content:space-between;border-bottom:2px solid #1b1b1b;padding-bottom:14px;margin-bottom:16px}
+.tpl-classic h1{font-family:'Amiri','Times New Roman',serif;font-size:36px;line-height:1.25;color:var(--ac)}
+.tpl-classic .role{font-size:15px;color:#444}
+.tpl-classic .pgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px 18px;margin-top:10px}
+.tpl-classic .pgrid .kv{margin:0}
+.tpl-classic .sec-h{font-family:'Amiri','Times New Roman',serif;font-size:20px;color:var(--ac);border-bottom:1px solid #bbb;margin-bottom:8px;line-height:1.5}
+/* side */
+.tpl-side{display:grid;grid-template-columns:250px 1fr;min-height:1123px}
+.tpl-side .side{background:#2a2722;color:#f1ece0;padding:34px 22px}
+.tpl-side .main{padding:38px 36px}
+.tpl-side .photo{width:150px;height:180px;margin:0 auto 20px}
+.tpl-side .side .sec-h{font-size:12px;color:var(--ac2);border-bottom:1px solid #5a554a;padding-bottom:3px;margin-bottom:8px;font-weight:600}
+.tpl-side .side .chip{border-color:#6b665a;color:#f1ece0}
+.tpl-side .side .gl{color:#bdb6a5}
+.tpl-side h1{font-family:'Amiri',serif;font-size:34px;line-height:1.25;color:var(--ac)}
+.tpl-side .role{color:#444;margin-bottom:14px;font-size:15px}
+.tpl-side .main .sec-h{font-family:'Amiri',serif;font-size:20px;color:var(--ac);border-bottom:1px solid #ccc;margin-bottom:8px}
+/* minimal */
+.tpl-min{padding:42px 48px}
+.tpl-min .head{display:flex;gap:20px;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.tpl-min h1{font-size:31px;line-height:1.3;color:var(--ac);font-weight:600}
+.tpl-min .role{color:#555;font-size:15px}
+.tpl-min .pgrid{display:flex;flex-wrap:wrap;gap:0 22px;margin:8px 0 18px;padding:8px 0;border-top:1px solid #ddd;border-bottom:1px solid #ddd}
+.tpl-min .pgrid .kv{margin:0;display:flex;gap:6px}
+.tpl-min .pgrid .k{display:inline}
+.tpl-min .sec{display:grid;grid-template-columns:130px 1fr;gap:0 18px}
+.tpl-min .sec-h{font-size:12px;color:var(--ac);font-weight:600;padding-top:3px}
+.tpl-min .e-top{display:block}
+.tpl-min .e-date{display:block}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .mtabs{display:flex;margin-bottom:14px}
+  .mtabs button{flex:1;font-family:inherit;font-size:14px;padding:7px;border:1px solid var(--ink);background:transparent;cursor:pointer}
+  .mtabs button.on{background:var(--ink);color:var(--paper)}
+  .layout[data-view=form] .prevcol{display:none}
+  .layout[data-view=prev] .formcol{display:none}
+  .prevcol{position:static}
+  .sheetbox{max-height:none}
+  .top h1{font-size:28px}
+  .grid{grid-template-columns:1fr}
+}
+@media print{
+  @page{size:A4;margin:12mm}
+  body>*:not(#print-root){display:none!important}
+  body{background:#fff}
+  #print-root{display:block!important}
+  #print-root .cv{width:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-root .tpl-classic,#print-root .tpl-min{padding:0}
+  #print-root .entry,#print-root .sec-h{break-inside:avoid}
+  #print-root .sec-h{break-after:avoid}
+  #print-root .tpl-side{min-height:0}
+}
+#print-root{display:none}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="index.html">أدوات عربية</a>
+    <nav class="tools-nav">
+      <a href="index.html#compress">ضغط الصور</a>
+      <a href="index.html#pdf">دمج PDF</a>
+      <a href="index.html#spell">تصحيح النصوص</a>
+      <a href="cv.html" class="on">السيرة الذاتية</a>
+      <a href="study.html">أدوات الدراسة</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1 id="pgTitle"></h1>
+      <p id="pgSub"></p>
+    </div>
+    <div class="langsw"><span id="uiLbl"></span>
+      <button data-ui="ar">العربية</button><button data-ui="en">English</button>
+    </div>
+  </div>
+
+  <div class="steps" id="steps"></div>
+  <div class="pbar"><i id="pfill"></i></div>
+
+  <div class="mtabs" id="mtabs"><button data-v="form" class="on"></button><button data-v="prev"></button></div>
+
+  <div class="layout" id="layout" data-view="form">
+    <div class="formcol"><div id="stepbox"></div></div>
+    <div class="prevcol">
+      <div class="pbarctl">
+        <label><span id="lblTpl"></span> <select id="selTpl"></select></label>
+        <label><span id="lblCvLang"></span> <select id="selCvLang"><option value="ar">العربية</option><option value="en">English</option></select></label>
+        <span class="sw" id="sw"></span>
+        <span class="pcount" id="pcount"></span>
+      </div>
+      <div class="sheetbox" id="sheetbox"><div class="sheetwrap" id="sheetwrap"><div class="sheetin" id="sheetin"></div></div></div>
+    </div>
+  </div>
+</div>
+
+<footer style="margin-top:60px;border-top:2px solid var(--ink);padding:18px 0 30px"><div class="wrap"><p style="font-size:14px;color:var(--muted)" id="foot"></p></div></footer>
+<div id="print-root"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const T={
+ar:{
+ pgTitle:'إنشاء سيرة ذاتية',pgSub:'املأ النموذج خطوة بخطوة وشاهد سيرتك تتكوّن أمامك، ثم نزّلها PDF أو Word. بياناتك تبقى على جهازك.',
+ uiLbl:'لغة الواجهة:',foot:'أدوات عربية. مجانية، وتعمل داخل المتصفح. بيانات السيرة تُحفظ على جهازك فقط.',
+ s1:'البيانات الشخصية',s2:'المؤهلات العلمية',s3:'الخبرات العملية',s4:'المهارات',s5:'الدورات التدريبية',s6:'اللغات',s7:'معلومات إضافية',s8:'المراجعة والتحميل',
+ form:'النموذج',preview:'المعاينة',tpl:'القالب:',cvlang:'لغة السيرة:',pages:'صفحات تقريبًا:',
+ tpl_classic:'كلاسيكي',tpl_side:'شريط جانبي',tpl_min:'مبسّط',
+ name:'الاسم الكامل',nat:'الجنسية',dob:'تاريخ الميلاد',res:'مكان الإقامة',phone:'رقم الجوال',email:'البريد الإلكتروني',addr:'العنوان',marital:'الحالة الاجتماعية',photo:'الصورة الشخصية',
+ opt:'اختياري',choose:'اختر',single:'أعزب / عزباء',married:'متزوج / متزوجة',divorced:'مطلّق / مطلّقة',widowed:'أرمل / أرملة',
+ upPhoto:'اختر صورة',rmPhoto:'حذف الصورة',noPhoto:'بدون صورة',
+ deg:'المؤهل العلمي',major:'التخصص',inst:'الجامعة أو المؤسسة التعليمية',country:'الدولة',year:'سنة التخرج',grade:'التقدير',
+ jtitle:'المسمى الوظيفي',org:'جهة العمل',place:'مكان العمل',start:'تاريخ البداية',end:'تاريخ النهاية',cur:'ما زلت أعمل في هذه الوظيفة',desc:'وصف المهام والمسؤوليات',descHint:'اكتب كل مهمة في سطر',present:'حتى الآن',
+ skp:'المهارات الشخصية',skpro:'المهارات المهنية',skc:'مهارات الحاسب الآلي',skt:'المهارات التقنية',skHint:'افصل بين المهارات بفاصلة أو سطر جديد',
+ cname:'اسم الدورة',corg:'الجهة المانحة',cdate:'تاريخ الدورة',cdur:'مدة الدورة',cdurLbl:'المدة',
+ lname:'اللغة',llevel:'مستوى الإتقان',lv_native:'اللغة الأم',lv_fluent:'ممتاز',lv_good:'جيد جدًا',lv_inter:'متوسط',lv_basic:'مبتدئ',
+ summary:'الملخص المهني',objective:'الهدف الوظيفي',achievements:'الإنجازات',certs:'الشهادات المهنية',volunteer:'الأعمال التطوعية',lineHint:'اكتب كل بند في سطر',
+ personal:'البيانات الشخصية',skills:'المهارات',edu:'المؤهلات العلمية',exp:'الخبرات العملية',courses:'الدورات التدريبية',langs:'اللغات',contact:'التواصل',
+ e_edu:'المؤهل',e_exp:'الخبرة',e_course:'الدورة',e_lang:'اللغة',add_edu:'+ إضافة مؤهل علمي',add_exp:'+ إضافة خبرة عملية',add_course:'+ إضافة دورة',add_lang:'+ إضافة لغة',remove:'حذف',
+ next:'التالي',prev:'السابق',req:'يرجى تعبئة الحقول المطلوبة (*) قبل المتابعة.',badEmail:'البريد الإلكتروني غير صحيح.',reqField:'هذا الحقل مطلوب.',
+ reviewIntro:'راجع سيرتك في المعاينة، وعدّل القالب واللون واللغة من أعلاها. يمكنك الرجوع وتعديل أي بيانات قبل التحميل.',
+ editData:'تعديل البيانات',dlPdf:'تحميل PDF',dlWord:'تحميل Word',printBtn:'طباعة / PDF نصي',sample:'جرّب بيانات تجريبية',reset:'مسح كل البيانات',
+ pdfNote:'«تحميل PDF» ينتج ملفًا جاهزًا بصفحات A4 (نص على شكل صورة). لو تحتاج ملفًا نصيًا قابلًا للتحديد والبحث، اختر «طباعة / PDF نصي» ثم «حفظ كـ PDF».',
+ working:'جارٍ التجهيز…',done:'تم تجهيز الملف.',fail:'تعذّر إنشاء الملف. تأكد من اتصالك بالإنترنت وأعد المحاولة.',
+ confirmReset:'سيتم مسح كل البيانات المحفوظة. هل أنت متأكد؟',
+ rv_personal:'البيانات الشخصية الأساسية',rv_edu:'المؤهلات',rv_exp:'الخبرات',rv_skills:'المهارات',rv_courses:'الدورات',rv_langs:'اللغات',rv_extra:'المعلومات الإضافية',
+ yes:'مكتمل',no:'فارغ',cnt:'عدد'
+},
+en:{
+ pgTitle:'CV Builder',pgSub:'Fill in the form step by step, watch your CV take shape, then download it as PDF or Word. Your data stays on your device.',
+ uiLbl:'Interface language:',foot:'Arabic Tools. Free, runs in your browser. CV data is saved on your device only.',
+ s1:'Personal details',s2:'Education',s3:'Work experience',s4:'Skills',s5:'Training courses',s6:'Languages',s7:'Additional info',s8:'Review & download',
+ form:'Form',preview:'Preview',tpl:'Template:',cvlang:'CV language:',pages:'Approx. pages:',
+ tpl_classic:'Classic',tpl_side:'Sidebar',tpl_min:'Minimal',
+ name:'Full name',nat:'Nationality',dob:'Date of birth',res:'Place of residence',phone:'Mobile number',email:'Email',addr:'Address',marital:'Marital status',photo:'Profile photo',
+ opt:'optional',choose:'Select',single:'Single',married:'Married',divorced:'Divorced',widowed:'Widowed',
+ upPhoto:'Choose a photo',rmPhoto:'Remove photo',noPhoto:'No photo',
+ deg:'Qualification',major:'Major / field',inst:'University or institution',country:'Country',year:'Graduation year',grade:'Grade',
+ jtitle:'Job title',org:'Employer',place:'Location',start:'Start date',end:'End date',cur:'I currently work here',desc:'Duties and responsibilities',descHint:'One duty per line',present:'Present',
+ skp:'Personal skills',skpro:'Professional skills',skc:'Computer skills',skt:'Technical skills',skHint:'Separate skills with a comma or a new line',
+ cname:'Course name',corg:'Provider',cdate:'Course date',cdur:'Duration',cdurLbl:'Duration',
+ lname:'Language',llevel:'Proficiency',lv_native:'Native',lv_fluent:'Fluent',lv_good:'Very good',lv_inter:'Intermediate',lv_basic:'Basic',
+ summary:'Professional summary',objective:'Career objective',achievements:'Achievements',certs:'Professional certificates',volunteer:'Volunteer work',lineHint:'One item per line',
+ personal:'Personal details',skills:'Skills',edu:'Education',exp:'Work experience',courses:'Training courses',langs:'Languages',contact:'Contact',
+ e_edu:'Qualification',e_exp:'Position',e_course:'Course',e_lang:'Language',add_edu:'+ Add qualification',add_exp:'+ Add work experience',add_course:'+ Add course',add_lang:'+ Add language',remove:'Remove',
+ next:'Next',prev:'Back',req:'Please fill in the required fields (*) before continuing.',badEmail:'Email address is not valid.',reqField:'This field is required.',
+ reviewIntro:'Check your CV in the preview, and change the template, colour and language above it. You can go back and edit any data before downloading.',
+ editData:'Edit data',dlPdf:'Download PDF',dlWord:'Download Word',printBtn:'Print / text PDF',sample:'Try sample data',reset:'Clear all data',
+ pdfNote:'"Download PDF" gives a ready A4 file (text is rendered as an image). If you need selectable, searchable text, use "Print / text PDF" and choose "Save as PDF".',
+ working:'Preparing…',done:'File is ready.',fail:'Could not create the file. Check your connection and try again.',
+ confirmReset:'This will erase all saved data. Are you sure?',
+ rv_personal:'Required personal details',rv_edu:'Education',rv_exp:'Experience',rv_skills:'Skills',rv_courses:'Courses',rv_langs:'Languages',rv_extra:'Additional info',
+ yes:'Done',no:'Empty',cnt:'Count'
+}};
+
+const COLORS=['#a3401f','#1f4e79','#2f6b4f','#5b3a7a','#333333'];
+const TPLS=['classic','side','min'];
+const blank={
+ edu:()=>({deg:'',major:'',inst:'',country:'',year:'',grade:''}),
+ exp:()=>({title:'',org:'',place:'',start:'',end:'',cur:false,desc:''}),
+ course:()=>({name:'',org:'',date:'',dur:''}),
+ lang:()=>({name:'',level:''})
+};
+const fresh=()=>({ui:'ar',cv:'ar',tpl:'classic',color:COLORS[0],step:0,
+ p:{name:'',nat:'',dob:'',res:'',phone:'',email:'',addr:'',marital:'',photo:''},
+ edu:[blank.edu()],exp:[blank.exp()],sk:{personal:'',professional:'',computer:'',technical:''},
+ courses:[blank.course()],langs:[blank.lang()],ex:{summary:'',objective:'',achievements:'',certs:'',volunteer:''}});
+const KEY='adawat_cv_v1';
+let S=fresh();
+try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S=Object.assign(fresh(),o);S.p=Object.assign(fresh().p,o.p);S.sk=Object.assign(fresh().sk,o.sk);S.ex=Object.assign(fresh().ex,o.ex);}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const t=k=>T[S.ui][k];
+
+/* ---------- path helpers ---------- */
+function getP(path){return path.split('.').reduce((o,k)=>o[k],S)}
+function setP(path,v){const a=path.split('.');const last=a.pop();a.reduce((o,k)=>o[k],S)[last]=v}
+
+/* ---------- form rendering ---------- */
+const REQ=['name','nat','res','phone','email'];
+function f(path,label,o={}){
+  const v=getP(path), cls=o.full?' full':'';
+  const lab='<label class="lbl">'+label+(o.req?'<i class="req">*</i>':'')+(o.opt?'<small>('+t('opt')+')</small>':'')+(o.hint?'<small>'+o.hint+'</small>':'')+'</label>';
+  let ctl;
+  if(o.type==='textarea') ctl='<textarea class="inp" data-b="'+path+'"'+(o.ph?' placeholder="'+esc(o.ph)+'"':'')+'>'+esc(v)+'</textarea>';
+  else if(o.type==='select') ctl='<select class="inp" data-b="'+path+'"><option value="">'+t('choose')+'</option>'+o.opts.map(([k,l])=>'<option value="'+k+'"'+(v===k?' selected':'')+'>'+l+'</option>').join('')+'</select>';
+  else ctl='<input class="inp" type="'+(o.type||'text')+'" data-b="'+path+'" value="'+esc(v)+'"'+(o.dis?' disabled':'')+(o.inputmode?' inputmode="'+o.inputmode+'"':'')+(o.dir?' dir="'+o.dir+'"':'')+(o.ph?' placeholder="'+esc(o.ph)+'"':'')+'>';
+  return '<div class="'+cls.trim()+'">'+lab+ctl+(o.req?'<div class="errmsg">'+t('reqField')+'</div>':'')+'</div>';
+}
+function head(i,title,sub){return '<h2 class="stepttl">'+title+'</h2>'+(sub?'<p class="stepsub">'+sub+'</p>':'')}
+function cardHead(kind,i,n){return '<div class="hd"><b>'+t('e_'+kind)+' '+(i+1)+'</b>'+(n>1?'<button class="btn btn-sm btn-ghost" data-rm="'+kind+'" data-i="'+i+'">'+t('remove')+'</button>':'')+'</div>'}
+
+const STEPS=[
+ ()=>{const p=S.p;
+  return head(0,t('s1'))+'<div class="grid">'+
+   f('p.name',t('name'),{req:1,full:1})+f('p.nat',t('nat'),{req:1})+f('p.dob',t('dob'),{type:'date',opt:1})+
+   f('p.res',t('res'),{req:1})+f('p.phone',t('phone'),{req:1,type:'tel',inputmode:'tel',dir:'ltr'})+
+   f('p.email',t('email'),{req:1,type:'email',dir:'ltr'})+f('p.addr',t('addr'),{opt:1})+
+   f('p.marital',t('marital'),{type:'select',opt:1,opts:[['single',t('single')],['married',t('married')],['divorced',t('divorced')],['widowed',t('widowed')]]})+
+   '<div class="full"><label class="lbl">'+t('photo')+'<small>('+t('opt')+')</small></label><div class="photo-row">'+
+   (p.photo?'<img src="'+p.photo+'" alt="">':'<div class="ph">'+t('noPhoto')+'</div>')+
+   '<div><input type="file" id="photoIn" accept="image/*" style="display:none"><button class="btn btn-sm" id="photoBtn" type="button">'+t('upPhoto')+'</button> '+(p.photo?'<button class="btn btn-sm btn-ghost" id="photoRm" type="button">'+t('rmPhoto')+'</button>':'')+'</div></div></div></div>'},
+ ()=>head(1,t('s2'))+S.edu.map((e,i)=>'<div class="entry-card">'+cardHead('edu',i,S.edu.length)+'<div class="grid">'+
+   f('edu.'+i+'.deg',t('deg'))+f('edu.'+i+'.major',t('major'))+f('edu.'+i+'.inst',t('inst'),{full:1})+
+   f('edu.'+i+'.country',t('country'))+f('edu.'+i+'.year',t('year'),{inputmode:'numeric',dir:'ltr'})+f('edu.'+i+'.grade',t('grade'))+'</div></div>').join('')+
+   '<button class="btn btn-add" data-add="edu">'+t('add_edu')+'</button>',
+ ()=>head(2,t('s3'))+S.exp.map((e,i)=>'<div class="entry-card">'+cardHead('exp',i,S.exp.length)+'<div class="grid">'+
+   f('exp.'+i+'.title',t('jtitle'))+f('exp.'+i+'.org',t('org'))+f('exp.'+i+'.place',t('place'),{full:1})+
+   f('exp.'+i+'.start',t('start'),{type:'month'})+f('exp.'+i+'.end',t('end'),{type:'month',dis:e.cur})+
+   '<div class="full"><label class="chk"><input type="checkbox" data-b="exp.'+i+'.cur"'+(e.cur?' checked':'')+'> '+t('cur')+'</label></div>'+
+   f('exp.'+i+'.desc',t('desc'),{type:'textarea',full:1,hint:t('descHint')})+'</div></div>').join('')+
+   '<button class="btn btn-add" data-add="exp">'+t('add_exp')+'</button>',
+ ()=>head(3,t('s4'),t('skHint'))+'<div class="grid">'+
+   f('sk.personal',t('skp'),{type:'textarea',full:1})+f('sk.professional',t('skpro'),{type:'textarea',full:1})+
+   f('sk.computer',t('skc'),{type:'textarea',full:1})+f('sk.technical',t('skt'),{type:'textarea',full:1})+'</div>',
+ ()=>head(4,t('s5'))+S.courses.map((e,i)=>'<div class="entry-card">'+cardHead('course',i,S.courses.length)+'<div class="grid">'+
+   f('courses.'+i+'.name',t('cname'),{full:1})+f('courses.'+i+'.org',t('corg'))+f('courses.'+i+'.date',t('cdate'),{type:'month'})+
+   f('courses.'+i+'.dur',t('cdur'),{full:1,ph:S.ui==='ar'?'40 ساعة':'40 hours'})+'</div></div>').join('')+
+   '<button class="btn btn-add" data-add="course">'+t('add_course')+'</button>',
+ ()=>head(5,t('s6'))+S.langs.map((e,i)=>'<div class="entry-card">'+cardHead('lang',i,S.langs.length)+'<div class="grid">'+
+   f('langs.'+i+'.name',t('lname'))+f('langs.'+i+'.level',t('llevel'),{type:'select',opts:['native','fluent','good','inter','basic'].map(k=>[k,t('lv_'+k)])})+'</div></div>').join('')+
+   '<button class="btn btn-add" data-add="lang">'+t('add_lang')+'</button>',
+ ()=>head(6,t('s7'))+'<div class="grid">'+
+   f('ex.summary',t('summary'),{type:'textarea',full:1})+f('ex.objective',t('objective'),{type:'textarea',full:1})+
+   f('ex.achievements',t('achievements'),{type:'textarea',full:1,hint:t('lineHint')})+f('ex.certs',t('certs'),{type:'textarea',full:1,hint:t('lineHint')})+
+   f('ex.volunteer',t('volunteer'),{type:'textarea',full:1,hint:t('lineHint')})+'</div>',
+ ()=>{
+  const has=a=>a.some(o=>Object.values(o).some(v=>v&&v!==false));
+  const items=[[t('rv_personal'),!missing().length],[t('rv_edu'),has(S.edu)],[t('rv_exp'),has(S.exp)],[t('rv_skills'),Object.values(S.sk).some(Boolean)],[t('rv_courses'),has(S.courses)],[t('rv_langs'),has(S.langs)],[t('rv_extra'),Object.values(S.ex).some(Boolean)]];
+  return head(7,t('s8'),t('reviewIntro'))+'<ul class="review-list">'+items.map(([l,ok])=>'<li><span>'+l+'</span><span class="'+(ok?'y':'n')+'">'+(ok?t('yes'):t('no'))+'</span></li>').join('')+'</ul>'+
+   '<div class="warn" id="warn"></div>'+
+   '<div class="dl"><button class="btn btn-primary" id="dlPdf">'+t('dlPdf')+'</button><button class="btn btn-primary" id="dlWord">'+t('dlWord')+'</button><button class="btn" id="dlPrint">'+t('printBtn')+'</button><button class="btn btn-ghost" id="editData">'+t('editData')+'</button></div>'+
+   '<div class="status" id="dlStatus"></div><div class="notice">'+t('pdfNote')+'</div>'+
+   '<div class="dl" style="margin-top:26px"><button class="btn btn-sm btn-ghost" id="sampleBtn">'+t('sample')+'</button><button class="btn btn-sm btn-ghost" id="resetBtn">'+t('reset')+'</button></div>'}
+];
+
+function missing(){const m=REQ.filter(k=>!String(S.p[k]||'').trim());if(S.p.email.trim()&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(S.p.email.trim())&&!m.includes('email'))m.push('email');return m}
+
+function renderSteps(){
+  $('steps').innerHTML=STEPS.map((_,i)=>'<button data-s="'+i+'" class="'+(i===S.step?'on':(i<S.step?'done':''))+'"><b>'+(S.ui==='ar'?'٠١٢٣٤٥٦٧٨٩'[i+1]:i+1)+'</b>'+t('s'+(i+1))+'</button>').join('');
+  $('pfill').style.width=((S.step+1)/STEPS.length*100)+'%';
+  const on=$('steps').querySelector('.on');if(on&&on.scrollIntoView)on.scrollIntoView({inline:'center',block:'nearest'});
+}
+function renderStep(keepScroll){
+  let h=STEPS[S.step]();
+  if(S.step<STEPS.length-1||true){
+    h+='<div class="nav"><button class="btn" id="prevBtn"'+(S.step===0?' style="visibility:hidden"':'')+'>'+t('prev')+'</button>'+
+       (S.step<STEPS.length-1?'<button class="btn btn-primary" id="nextBtn">'+t('next')+'</button>':'<span></span>')+'</div>';
+  }
+  $('stepbox').innerHTML=h;
+  renderSteps();
+  if(!keepScroll)window.scrollTo({top:$('steps').offsetTop-10,behavior:'smooth'});
+}
+function go(n){S.step=Math.max(0,Math.min(STEPS.length-1,n));save();renderStep();}
+
+function validateStep1(show){
+  const m=missing();
+  document.querySelectorAll('[data-b^="p."]').forEach(el=>{
+    const k=el.dataset.b.slice(2);const bad=m.includes(k);
+    el.classList.toggle('bad',show&&bad);
+    const em=el.parentNode.querySelector('.errmsg');if(em&&show&&bad&&k==='email'&&S.p.email.trim())em.textContent=t('badEmail');
+  });
+  return m.length===0;
+}
+
+/* ---------- events ---------- */
+document.addEventListener('input',e=>{
+  const el=e.target;if(!el.dataset||!el.dataset.b)return;
+  const v=el.type==='checkbox'?el.checked:el.value;
+  setP(el.dataset.b,v);
+  if(el.type==='checkbox'&&/\.cur$/.test(el.dataset.b)){const endEl=document.querySelector('[data-b="'+el.dataset.b.replace('.cur','.end')+'"]');if(endEl){endEl.disabled=v;}}
+  if(el.classList.contains('bad')&&String(v).trim())el.classList.remove('bad');
+  schedule();
+});
+document.addEventListener('change',e=>{const el=e.target;if(el.dataset&&el.dataset.b&&el.tagName==='SELECT'){setP(el.dataset.b,el.value);schedule();}});
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.s!==undefined&&b.parentNode.id==='steps'){const n=+b.dataset.s;if(n>0&&S.step===0&&n>S.step&&!validateStep1(true)){warnReq();return;}go(n);return;}
+  if(b.dataset.add){const k=b.dataset.add;({edu:S.edu,exp:S.exp,course:S.courses,lang:S.langs}[k]).push(blank[k]());save();renderStep(true);return;}
+  if(b.dataset.rm){const k=b.dataset.rm;({edu:S.edu,exp:S.exp,course:S.courses,lang:S.langs}[k]).splice(+b.dataset.i,1);save();renderStep(true);update();return;}
+  switch(b.id){
+    case 'nextBtn':if(S.step===0&&!validateStep1(true)){warnReq();return;}go(S.step+1);break;
+    case 'prevBtn':go(S.step-1);break;
+    case 'photoBtn':$('photoIn').click();break;
+    case 'photoRm':S.p.photo='';save();renderStep(true);update();break;
+    case 'editData':go(0);break;
+    case 'sampleBtn':fillSample();break;
+    case 'resetBtn':if(confirm(t('confirmReset'))){const ui=S.ui;S=fresh();S.ui=ui;S.cv=ui;save();renderStep();update();}break;
+    case 'dlPdf':runDl('pdf',b);break;
+    case 'dlWord':runDl('word',b);break;
+    case 'dlPrint':if(guard())doPrint();break;
+  }
+  if(b.dataset.ui){S.ui=b.dataset.ui;S.cv=S.ui;save();applyUI();}
+  if(b.dataset.v){$('layout').dataset.view=b.dataset.v;document.querySelectorAll('#mtabs button').forEach(x=>x.classList.toggle('on',x===b));fit();}
+  if(b.dataset.color){S.color=b.dataset.color;save();update();}
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='photoIn'&&e.target.files[0])loadPhoto(e.target.files[0]);
+});
+$('selTpl').addEventListener('change',e=>{S.tpl=e.target.value;save();update();});
+$('selCvLang').addEventListener('change',e=>{S.cv=e.target.value;save();update();});
+function warnReq(){const el=document.querySelector('.bad');if(el)el.focus();}
+
+function loadPhoto(file){
+  const img=new Image();const url=URL.createObjectURL(file);
+  img.onload=()=>{URL.revokeObjectURL(url);const mw=480,sc=Math.min(1,mw/Math.max(img.width,img.height));
+    const c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);S.p.photo=c.toDataURL('image/jpeg',.88);save();renderStep(true);update();};
+  img.onerror=()=>URL.revokeObjectURL(url);img.src=url;
+}
+
+/* ---------- CV building ---------- */
+const lines=s=>String(s||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+const chipsOf=s=>String(s||'').split(/[,،\n]+/).map(x=>x.trim()).filter(Boolean);
+const fmtM=v=>{if(!v)return '';const [y,m]=v.split('-');return m?m+'/'+y:y};
+const fmtD=v=>{if(!v)return '';const [y,m,d]=v.split('-');return d?d+'/'+m+'/'+y:v};
+const lighten=(hex,a)=>{const n=parseInt(hex.slice(1),16);const r=(n>>16)&255,g=(n>>8)&255,b=n&255;const m=c=>Math.round(c+(255-c)*a);return '#'+[m(r),m(g),m(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+const nonEmpty=o=>Object.values(o).some(v=>v&&v!==false);
+
+function dataFor(lang){
+  const L=T[lang];
+  const edu=S.edu.filter(nonEmpty),exp=S.exp.filter(nonEmpty),courses=S.courses.filter(nonEmpty),langs=S.langs.filter(x=>x.name||x.level);
+  const maritalMap={single:L.single,married:L.married,divorced:L.divorced,widowed:L.widowed};
+  const p=S.p;
+  const contact=[[L.phone,LRM+p.phone+LRM],[L.email,p.email],[L.res,p.res],[L.addr,p.addr],[L.nat,p.nat],[L.dob,fmtD(p.dob)],[L.marital,maritalMap[p.marital]||'']].filter(x=>x[1]);
+  return {L,edu,exp,courses,langs,contact,role:(exp[0]&&exp[0].title)||'',
+    skills:[[L.skp,chipsOf(S.sk.personal)],[L.skpro,chipsOf(S.sk.professional)],[L.skc,chipsOf(S.sk.computer)],[L.skt,chipsOf(S.sk.technical)]].filter(x=>x[1].length)};
+}
+function descHtml(s){const l=lines(s);if(!l.length)return '';return '<div class="e-desc">'+(l.length>1?l.map(x=>'<div class="li"><span>'+esc(x)+'</span></div>').join(''):'<p>'+esc(l[0])+'</p>')+'</div>'}
+function entry(top,date,sub,extra){return '<div class="entry"><div class="e-top"><b>'+esc(top)+'</b>'+(date?'<span class="e-date">'+esc(date)+'</span>':'')+'</div>'+(sub?'<div class="e-sub">'+esc(sub)+'</div>':'')+(extra||'')+'</div>'}
+const join=(a,sep)=>a.filter(Boolean).join(sep||' · ');
+function listHtml(s){return '<ul class="plain">'+lines(s).map(x=>'<li class="entry" style="margin-bottom:3px">• '+esc(x)+'</li>').join('')+'</ul>'}
+function sec(title,body){return '<section class="sec"><div class="sec-h">'+esc(title)+'</div><div class="sec-b">'+body+'</div></section>'}
+function chipsHtml(skills){return skills.map(([l,a])=>'<div class="grp"><div class="gl">'+esc(l)+'</div><div class="chips">'+a.map(c=>'<span class="chip">'+esc(c)+'</span>').join('')+'</div></div>').join('')}
+const LRM='\u200E';const kv=([k,v])=>'<div class="kv"><span class="k">'+esc(k)+'</span><span class="v">'+esc(v)+'</span></div>';
+
+function buildCV(lang,tpl){
+  tpl=tpl||S.tpl;
+  const D=dataFor(lang),L=D.L,p=S.p,dir=lang==='ar'?'rtl':'ltr';
+  const level=k=>L['lv_'+k]||'';
+  const nameH=p.name?esc(p.name):'<span style="opacity:.28">'+esc(L.name)+'</span>';
+  const photo=p.photo?'<img class="photo" src="'+p.photo+'" alt="">':'';
+  const B={};
+  B.summary=S.ex.summary.trim()?sec(L.summary,'<div class="e-desc entry"><p>'+esc(S.ex.summary.trim()).replace(/\n/g,'<br>')+'</p></div>'):'';
+  B.objective=S.ex.objective.trim()?sec(L.objective,'<div class="e-desc entry"><p>'+esc(S.ex.objective.trim()).replace(/\n/g,'<br>')+'</p></div>'):'';
+  B.exp=D.exp.length?sec(L.exp,D.exp.map(e=>entry(e.title||e.org,join([fmtM(e.start),e.cur?L.present:fmtM(e.end)],' – '),e.title?join([e.org,e.place]):e.place,descHtml(e.desc))).join('')):'';
+  B.edu=D.edu.length?sec(L.edu,D.edu.map(e=>entry(join([e.deg,e.major],' – '),e.year,join([e.inst,e.country]),e.grade?'<div class="e-desc"><p>'+esc(L.grade)+': '+esc(e.grade)+'</p></div>':'')).join('')):'';
+  B.courses=D.courses.length?sec(L.courses,D.courses.map(e=>entry(e.name,fmtM(e.date),join([e.org,e.dur?L.cdurLbl+': '+e.dur:''])) ).join('')):'';
+  B.certs=lines(S.ex.certs).length?sec(L.certs,listHtml(S.ex.certs)):'';
+  B.ach=lines(S.ex.achievements).length?sec(L.achievements,listHtml(S.ex.achievements)):'';
+  B.vol=lines(S.ex.volunteer).length?sec(L.volunteer,listHtml(S.ex.volunteer)):'';
+  B.skills=D.skills.length?sec(L.skills,chipsHtml(D.skills)):'';
+  B.langs=D.langs.length?sec(L.langs,'<ul class="plain">'+D.langs.map(x=>'<li class="entry" style="margin-bottom:3px"><b style="font-weight:600">'+esc(x.name)+'</b>'+(x.level?' <span style="color:#666">— '+esc(level(x.level))+'</span>':'')+'</li>').join('')+'</ul>'):'';
+  const style='--ac:'+S.color+';--ac2:'+lighten(S.color,.55);
+  const role=D.role?'<div class="role">'+esc(D.role)+'</div>':'';
+  const wrapA='<div class="cv tpl-'+tpl+'" dir="'+dir+'" lang="'+lang+'" style="'+style+'">';
+  if(tpl==='side'){
+    const sideSec=(title,body)=>sec(title,body);
+    const side=photo+(D.contact.length?sideSec(L.contact,D.contact.map(kv).join('')):'')+B.skills+B.langs;
+    const main='<h1>'+nameH+'</h1>'+role+B.summary+B.objective+B.exp+B.edu+B.courses+B.certs+B.ach+B.vol;
+    return wrapA+'<aside class="side">'+side+'</aside><div class="main">'+main+'</div></div>';
+  }
+  const pg='<div class="pgrid">'+D.contact.map(kv).join('')+'</div>';
+  const headH='<div class="head"><div><h1>'+nameH+'</h1>'+role+pg+'</div>'+photo+'</div>';
+  return wrapA+headH+B.summary+B.objective+B.exp+B.edu+B.skills+B.courses+B.langs+B.certs+B.ach+B.vol+'</div>';
+}
+
+/* ---------- preview ---------- */
+let tmr=null;
+function schedule(){save();clearTimeout(tmr);tmr=setTimeout(update,120);}
+function update(){
+  $('sheetin').innerHTML=buildCV(S.cv);
+  $('selTpl').value=S.tpl;$('selCvLang').value=S.cv;
+  document.querySelectorAll('#sw button').forEach(b=>b.classList.toggle('on',b.dataset.color===S.color));
+  fit();
+}
+function fit(){
+  const box=$('sheetbox'),w=box.clientWidth-24;if(w<=0)return;
+  const s=Math.min(1,w/794);const inn=$('sheetin');inn.style.transform='scale('+s+')';
+  const h=inn.firstElementChild?inn.firstElementChild.offsetHeight:1123;
+  const wrap=$('sheetwrap');wrap.style.width=Math.round(794*s)+'px';wrap.style.height=Math.round(h*s)+'px';
+  $('pcount').textContent=T[S.ui].pages+' '+Math.max(1,Math.ceil((h-20)/1087));
+}
+window.addEventListener('resize',fit);
+
+/* ---------- export ---------- */
+function guard(){
+  if(missing().length){go(0);setTimeout(()=>{validateStep1(true);warnReq();},50);return false;}
+  return true;
+}
+const fname=()=>(S.p.name.trim()||'CV').replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,'-')+'-CV';
+function dlBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+async function runDl(kind,btn){
+  if(!guard())return;
+  const st=$('dlStatus');st.className='status';st.textContent=t('working');btn.disabled=true;
+  try{
+    const blob=kind==='pdf'?await makePDF():await makeDocx();
+    dlBlob(blob,fname()+(kind==='pdf'?'.pdf':'.docx'));
+    st.className='status ok';st.textContent=t('done');
+  }catch(e){console.error(e);st.className='status err';st.textContent=t('fail');}
+  btn.disabled=false;
+}
+function doPrint(){
+  const r=$('print-root');r.innerHTML=buildCV(S.cv);
+  const clear=()=>{r.innerHTML='';window.removeEventListener('afterprint',clear)};
+  window.addEventListener('afterprint',clear);
+  setTimeout(()=>window.print(),80);
+}
+
+async function makePDF(){
+  if(!window.html2canvas||!window.jspdf)throw new Error('libs');
+  const host=document.createElement('div');host.style.cssText='position:fixed;left:-12000px;top:0;width:794px;background:#fff';
+  host.innerHTML=buildCV(S.cv);document.body.appendChild(host);
+  try{
+    if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    const el=host.firstElementChild;el.style.minHeight='0';
+    const H=el.offsetHeight,base=el.getBoundingClientRect().top,PH=1123,IN=40;
+    const spans=[];
+    el.querySelectorAll('.entry,.kv,.chips,.photo,.grp').forEach(n=>{const r=n.getBoundingClientRect();spans.push([r.top-base,r.bottom-base]);});
+    el.querySelectorAll('.sec').forEach(s=>{const h=s.querySelector('.sec-h'),b=s.querySelector('.sec-b');if(!h)return;const a=h.getBoundingClientRect(),fc=b&&b.firstElementChild?b.firstElementChild.getBoundingClientRect():a;spans.push([a.top-base,Math.max(a.bottom,fc.bottom)-base]);});
+    const cands=[...new Set(spans.map(s=>Math.round(s[0])))].sort((a,b)=>a-b);
+    const ok=y=>!spans.some(s=>y>s[0]+1&&y<s[1]-1);
+    const pages=[];let start=0;
+    while(start<H-2){
+      const cap=pages.length===0?PH-IN:PH-2*IN,limit=start+cap;
+      if(limit>=H){pages.push([start,H]);break;}
+      let cut=null;for(const y of cands){if(y>start+150&&y<=limit&&ok(y))cut=y;}
+      if(cut===null)cut=limit;
+      pages.push([start,cut]);start=cut;
+    }
+    const cv=await html2canvas(el,{scale:2,backgroundColor:'#ffffff',useCORS:true,width:794,windowWidth:794,logging:false});
+    const pdf=new jspdf.jsPDF({unit:'mm',format:'a4',compress:true});
+    const side=S.tpl==='side';
+    pages.forEach(([a,b],i)=>{
+      const c=document.createElement('canvas');c.width=794*2;c.height=PH*2;const x=c.getContext('2d');
+      x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+      if(side){x.fillStyle='#2a2722';const rtl=S.cv==='ar';x.fillRect(rtl?(794-250)*2:0,0,250*2,c.height);}
+      const off=i===0?0:IN;
+      x.drawImage(cv,0,a*2,794*2,(b-a)*2,0,off*2,794*2,(b-a)*2);
+      if(i>0)pdf.addPage();
+      pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,210,297);
+    });
+    return pdf.output('blob');
+  }finally{host.remove();}
+}
+
+async function makeDocx(){
+  const X=window.docx;if(!X)throw new Error('docx');
+  const lang=S.cv,D=dataFor(lang),L=D.L,rtl=lang==='ar',col=S.color.slice(1),FONT='Arial';
+  const run=(text,o={})=>new X.TextRun(Object.assign({text:String(text),font:FONT,size:21,rightToLeft:rtl},o));
+  const para=(children,o={})=>new X.Paragraph(Object.assign({children:Array.isArray(children)?children:[children],bidirectional:rtl,spacing:{after:60}},o));
+  const kids=[];
+  const h2=txt=>para(run(txt,{bold:true,size:27,color:col}),{spacing:{before:260,after:100},border:{bottom:{style:X.BorderStyle.SINGLE,size:6,color:'BBBBBB',space:2}},keepNext:true});
+  const bullet=txt=>para(run('• '+txt),{indent:{start:240,hanging:200},spacing:{after:30}});
+  const entryP=(title,date,sub,desc)=>{
+    kids.push(para([run(title,{bold:true,size:23}),...(date?[run('   '+date,{color:'666666',size:19})]:[])],{spacing:{before:90,after:10},keepNext:true}));
+    if(sub)kids.push(para(run(sub,{color:'444444'}),{spacing:{after:20}}));
+    lines(desc).forEach(l=>kids.push(bullet(l)));
+  };
+  // header
+  if(S.p.photo){
+    try{
+      const bin=atob(S.p.photo.split(',')[1]);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+      kids.push(new X.Paragraph({children:[new X.ImageRun({data:u,transformation:{width:90,height:112}})],bidirectional:rtl,spacing:{after:80}}));
+    }catch(e){}
+  }
+  kids.push(para(run(S.p.name,{bold:true,size:48,color:col}),{spacing:{after:40}}));
+  if(D.role)kids.push(para(run(D.role,{size:26,color:'555555'}),{spacing:{after:80}}));
+  D.contact.forEach(([k,v])=>kids.push(para([run(k+': ',{bold:true,size:20,color:'555555'}),run(v,{size:20})],{spacing:{after:10}})));
+  if(S.ex.summary.trim()){kids.push(h2(L.summary));S.ex.summary.trim().split(/\r?\n/).forEach(l=>kids.push(para(run(l))));}
+  if(S.ex.objective.trim()){kids.push(h2(L.objective));S.ex.objective.trim().split(/\r?\n/).forEach(l=>kids.push(para(run(l))));}
+  if(D.exp.length){kids.push(h2(L.exp));D.exp.forEach(e=>entryP(e.title||e.org,join([fmtM(e.start),e.cur?L.present:fmtM(e.end)],' – '),e.title?join([e.org,e.place]):e.place,e.desc));}
+  if(D.edu.length){kids.push(h2(L.edu));D.edu.forEach(e=>{entryP(join([e.deg,e.major],' – '),e.year,join([e.inst,e.country]),'');if(e.grade)kids.push(para(run(L.grade+': '+e.grade)));});}
+  if(D.skills.length){kids.push(h2(L.skills));D.skills.forEach(([l,a])=>kids.push(para([run(l+': ',{bold:true}),run(a.join(rtl?'، ':', '))])));}
+  if(D.courses.length){kids.push(h2(L.courses));D.courses.forEach(e=>entryP(e.name,fmtM(e.date),join([e.org,e.dur?L.cdurLbl+': '+e.dur:'']),''));}
+  if(D.langs.length){kids.push(h2(L.langs));D.langs.forEach(x=>kids.push(para([run(x.name,{bold:true}),...(x.level?[run(' — '+(L['lv_'+x.level]||''))]:[])])));}
+  [[L.certs,S.ex.certs],[L.achievements,S.ex.achievements],[L.volunteer,S.ex.volunteer]].forEach(([title,v])=>{if(lines(v).length){kids.push(h2(title));lines(v).forEach(l=>kids.push(bullet(l)));}});
+  const doc=new X.Document({creator:'Arabic Tools',title:S.p.name||'CV',
+    styles:{default:{document:{run:{font:FONT,size:21}}}},
+    sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:900,bottom:900,left:1000,right:1000}}},children:kids}]});
+  return await X.Packer.toBlob(doc);
+}
+
+/* ---------- sample ---------- */
+function fillSample(){
+  const ar=S.ui==='ar';
+  S.p=Object.assign(S.p,ar?{name:'محمد أحمد العتيبي',nat:'سعودي',dob:'1994-03-12',res:'الرياض',phone:'+966 50 123 4567',email:'m.alotaibi@example.com',addr:'حي النخيل، الرياض',marital:'married'}:{name:'Mohammed Ahmed Alotaibi',nat:'Saudi',dob:'1994-03-12',res:'Riyadh',phone:'+966 50 123 4567',email:'m.alotaibi@example.com',addr:'Al Nakheel, Riyadh',marital:'married'});
+  S.edu=[ar?{deg:'بكالوريوس',major:'نظم المعلومات الإدارية',inst:'جامعة الملك سعود',country:'السعودية',year:'2017',grade:'جيد جدًا'}:{deg:'Bachelor',major:'Management Information Systems',inst:'King Saud University',country:'Saudi Arabia',year:'2017',grade:'Very good'}];
+  S.exp=[ar?{title:'مشرف مكتب خدمات',org:'مكتب الأفق للخدمات',place:'الرياض',start:'2020-02',end:'',cur:true,desc:'الإشراف على فريق العمل وتوزيع المهام\nمتابعة معاملات العملاء وإنجازها في وقتها\nإعداد التقارير الشهرية للإدارة'}:{title:'Services Office Supervisor',org:'Alofoq Services',place:'Riyadh',start:'2020-02',end:'',cur:true,desc:'Supervise the team and assign daily tasks\nFollow up client transactions and close them on time\nPrepare monthly reports for management'},
+    ar?{title:'موظف خدمة عملاء',org:'شركة النخبة',place:'الرياض',start:'2017-09',end:'2020-01',cur:false,desc:'استقبال العملاء والرد على استفساراتهم'}:{title:'Customer Service Agent',org:'Elite Co.',place:'Riyadh',start:'2017-09',end:'2020-01',cur:false,desc:'Welcome clients and answer their enquiries'}];
+  S.sk=ar?{personal:'العمل الجماعي، التواصل، إدارة الوقت',professional:'إدارة المكاتب، خدمة العملاء',computer:'Microsoft Office، Excel',technical:'أنظمة إدارة المعاملات'}:{personal:'Teamwork, Communication, Time management',professional:'Office management, Customer service',computer:'Microsoft Office, Excel',technical:'Transaction management systems'};
+  S.courses=[ar?{name:'مهارات القيادة الإدارية',org:'معهد الإدارة العامة',date:'2021-05',dur:'30 ساعة'}:{name:'Management Leadership Skills',org:'Institute of Public Administration',date:'2021-05',dur:'30 hours'}];
+  S.langs=[ar?{name:'العربية',level:'native'}:{name:'Arabic',level:'native'},ar?{name:'الإنجليزية',level:'good'}:{name:'English',level:'good'}];
+  S.ex=ar?{summary:'مشرف خدمات بخبرة تزيد على ست سنوات في إدارة المعاملات وخدمة العملاء، أجيد العمل تحت الضغط وقيادة الفرق.',objective:'تولي منصب إداري يتيح لي تطوير العمل ورفع جودة الخدمة.',achievements:'تقليل زمن إنجاز المعاملات بنسبة 30%\nتدريب 8 موظفين جدد',certs:'شهادة إدارة المشاريع الأساسية',volunteer:'متطوع في حملات خدمة المجتمع'}:{summary:'Services supervisor with 6+ years in transaction management and customer service. Comfortable under pressure and leading teams.',objective:'Take an administrative role where I can improve processes and raise service quality.',achievements:'Cut transaction turnaround time by 30%\nTrained 8 new employees',certs:'Project Management Fundamentals',volunteer:'Volunteer in community service campaigns'};
+  save();renderStep(true);update();
+}
+
+/* ---------- UI language ---------- */
+function applyUI(){
+  document.documentElement.lang=S.ui;document.documentElement.dir=S.ui==='ar'?'rtl':'ltr';
+  document.title=S.ui==='ar'?'إنشاء سيرة ذاتية (CV) مجانًا بالعربية والإنجليزية | أدوات عربية':'Free CV Builder (Arabic & English) | Arabic Tools';
+  $('pgTitle').textContent=t('pgTitle');$('pgSub').textContent=t('pgSub');$('uiLbl').textContent=t('uiLbl');$('foot').textContent=t('foot');
+  document.querySelectorAll('.langsw button').forEach(b=>b.classList.toggle('on',b.dataset.ui===S.ui));
+  const mt=document.querySelectorAll('#mtabs button');mt[0].textContent=t('form');mt[1].textContent=t('preview');
+  $('lblTpl').textContent=t('tpl');$('lblCvLang').textContent=t('cvlang');
+  $('selTpl').innerHTML=TPLS.map(k=>'<option value="'+k+'">'+t('tpl_'+k)+'</option>').join('');
+  renderStep(true);update();
+}
+$('sw').innerHTML=COLORS.map(c=>'<button data-color="'+c+'" style="background:'+c+'" aria-label="'+c+'"></button>').join('');
+applyUI();
+</script>
+</body>
+</html>

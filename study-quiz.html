@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إنشاء اختبارات إلكترونية | أدوات عربية</title>
+<meta name="description" content="حوّل نصًا أو بطاقاتك إلى اختبار اختيار من متعدد، وجرّبه وشاهد نتيجتك.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="study.css">
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="logo" href="index.html">أدوات عربية</a><nav class="tools-nav"><a href="index.html#compress">ضغط الصور</a><a href="index.html#pdf">دمج PDF</a><a href="index.html#spell">تصحيح النصوص</a><a href="cv.html">السيرة الذاتية</a><a href="study.html" class="on">أدوات الدراسة</a></nav></div></header>
+<div class="wrap"><div class="crumb"><a href="study.html">أدوات الدراسة للطلاب</a> ← إنشاء اختبارات إلكترونية</div>
+<div class="hero"><h1>إنشاء اختبارات إلكترونية</h1><p>حوّل نصًا أو بطاقاتك إلى اختبار اختيار من متعدد، وجرّبه وشاهد نتيجتك.</p></div>
+<div class="panel"><div class="row"><div><label class="lbl" for="source">مصدر الأسئلة</label><select class="inp" id="source"><option value="text" selected>نص الدرس</option><option value="cards">بطاقات المذاكرة المحفوظة</option></select></div><div><label class="lbl" for="stage">المرحلة الدراسية</label><select class="inp" id="stage"><option value="primary">ابتدائي</option><option value="middle">متوسط</option><option value="high" selected>ثانوي</option><option value="uni">جامعي</option></select></div><div><label class="lbl" for="cnt">عدد الأسئلة</label><select class="inp" id="cnt"><option value="5">5</option><option value="10" selected>10</option><option value="15">15</option><option value="20">20</option></select></div></div>
+<div id="textwrap"><label class="lbl" for="src">النص</label><textarea class="inp" id="src" placeholder="الصق نص الدرس هنا…"></textarea></div>
+<div class="btn-row"><button class="btn btn-primary" id="go">أنشئ الاختبار</button></div><div class="status" id="st"></div></div><div class="note">هذه نسخة أساسية تعمل على جهازك بدون ذكاء اصطناعي: تعتمد على تحليل النص (تكرار الكلمات وأنماط التعريف). النتيجة مساعدة للمذاكرة وليست بجودة نموذج ذكاء اصطناعي، فراجعها قبل الاعتماد عليها.</div>
+<div class="out" id="out" style="display:none"><div id="qbox"></div></div><div id="act"></div>
+</div>
+<footer><div class="wrap"><p>أدوات عربية. مجانية، وتعمل داخل المتصفح.</p></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+<script src="study.js"></script>
+<script>
+let Q=[],idx=0,score=0,cur={title:'اختبار',blocks:[]};bindActions($('act'),()=>cur);
+$('source').onchange=()=>{$('textwrap').style.display=$('source').value==='text'?'block':'none'};
+function cardsQ(n){let cards=[];try{cards=JSON.parse(localStorage.getItem('adawat_cards_v1')||'[]')}catch(e){}
+ cards=cards.filter(c=>c.q&&c.a);if(cards.length<4)return null;
+ return shuffle(cards).slice(0,n).map(c=>{const d=shuffle(cards.filter(x=>x!==c)).slice(0,3).map(x=>x.a);return {q:c.q,a:c.a,opts:shuffle([c.a,...d])}})}
+$('go').onclick=()=>{const st=$('st'),n=+$('cnt').value;let qs;
+ if($('source').value==='cards'){qs=cardsQ(n);if(!qs){st.className='status err';st.textContent='تحتاج 4 بطاقات على الأقل في صفحة بطاقات المذاكرة.';return}}
+ else{const t=$('src').value.trim();if(t.length<150){st.className='status err';st.textContent='النص قصير جدًا لإنشاء اختبار.';return}
+  qs=genQuestions(t,{count:n,diff:'med',stage:$('stage').value,mcq:true});
+  if(!qs.length){st.className='status err';st.textContent='لم أستطع إنشاء اختبار من هذا النص. جرّب نصًا أطول.';return}}
+ Q=qs;idx=0;score=0;$('out').style.display='block';st.textContent='';show();
+ const B=[{t:'h',x:'الأسئلة'}];Q.forEach((q,i)=>{B.push({t:'qa',q:(i+1)+'. '+q.q,a:''});q.opts.forEach((o,j)=>B.push({t:'li',x:'أ ب ج د'.split(' ')[j]+') '+o}))});
+ B.push({t:'h',x:'مفتاح الإجابات'});Q.forEach((q,i)=>B.push({t:'p',x:(i+1)+'. '+'أ ب ج د'.split(' ')[q.opts.indexOf(q.a)]+') '+q.a}));cur={title:'اختبار',blocks:B};};
+function show(){const box=$('qbox');
+ if(idx>=Q.length){const pc=Math.round(score/Q.length*100);box.innerHTML='<h3>النتيجة</h3><div class="big">'+score+' / '+Q.length+'</div><p>'+pc+'% — '+(pc>=90?'ممتاز':pc>=75?'جيد جدًا':pc>=60?'جيد':'حاول مرة أخرى')+'</p><div class="btn-row"><button class="btn" id="again">إعادة الاختبار</button></div>';$('again').onclick=()=>{Q=shuffle(Q);idx=0;score=0;show()};return}
+ const q=Q[idx];box.innerHTML='<div class="pbar"><i style="width:'+(idx/Q.length*100)+'%"></i></div><p style="color:#6a6455;font-size:14px">سؤال '+(idx+1)+' من '+Q.length+'</p><h3 style="border:0">'+esc(q.q)+'</h3>'+q.opts.map((o,i)=>'<button class="opt" data-i="'+i+'">'+esc(o)+'</button>').join('')+'<div id="nx"></div>';
+ box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(b.dataset.done)return;const ok=q.opts[+b.dataset.i]===q.a;if(ok)score++;
+  box.querySelectorAll('.opt').forEach(x=>{x.dataset.done=1;if(q.opts[+x.dataset.i]===q.a)x.classList.add('right')});if(!ok)b.classList.add('wrong');
+  $('nx').innerHTML='<div class="btn-row"><button class="btn btn-primary" id="nxb">'+(idx+1>=Q.length?'النتيجة':'التالي')+'</button></div>';$('nxb').onclick=()=>{idx++;show()}});}
+</script>
+</body></html>
