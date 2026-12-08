@@ -71,4 +71,5 @@ function build(){
  document.addEventListener('click',function(e){if(!e.target.closest('.search'))res.style.display='none'});
 }
 build();
+var am=document.createElement('script');am.type='module';am.src='account.js';document.head.appendChild(am);
 })();
