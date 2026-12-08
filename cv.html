@@ -116,6 +116,44 @@ textarea.inp{min-height:92px;resize:vertical;line-height:1.8}
 .cv .kv .k{font-size:11.5px;opacity:.7;display:block;line-height:1.4}
 .cv .kv .v{font-size:13px;word-break:break-word;display:block}
 /* classic */
+
+.onepage{width:794px;height:1122px;overflow:hidden;position:relative;background:#fff}
+.onepage>.cv{transform-origin:0 0}
+/* sidelight */
+.cv.tpl-sidelight .cvside{background:var(--ac3);color:#222}
+.cv.tpl-sidelight .cvside .sec-h{color:var(--ac);border-bottom-color:var(--ac2)}
+.cv.tpl-sidelight .cvside .chip{border-color:var(--ac2);color:#222;background:#fff}
+.cv.tpl-sidelight .cvside .gl{color:#555}
+/* modern */
+.tpl-modern{padding:0 0 28px}
+.tpl-modern .head{background:var(--ac);color:#fff;padding:30px 48px;margin:0 0 20px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.tpl-modern h1{font-size:34px;line-height:1.3;color:#fff}
+.tpl-modern .role{color:rgba(255,255,255,.92);font-size:16px}
+.tpl-modern .pgrid{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:10px}
+.tpl-modern .pgrid .kv{margin:0;display:flex;gap:5px}
+.tpl-modern .pgrid .k{display:inline;opacity:.8}
+.tpl-modern .photo{border:3px solid #fff;border-radius:50%;width:116px;height:116px}
+.tpl-modern>.sec{margin:0 48px 14px}
+.tpl-modern .sec-h{font-size:17px;color:var(--ac);border-inline-start:5px solid var(--ac);padding-inline-start:10px;margin-bottom:8px;font-weight:700;line-height:1.5}
+/* elegant */
+.tpl-elegant{padding:42px 56px}
+.tpl-elegant .head{display:flex;flex-direction:column-reverse;align-items:center;text-align:center;gap:12px;border-bottom:3px double #333;padding-bottom:16px;margin-bottom:18px}
+.tpl-elegant h1{font-family:'Amiri','Times New Roman',serif;font-size:38px;line-height:1.25;color:var(--ac);font-weight:700}
+.tpl-elegant .role{color:#555;font-size:15px;letter-spacing:.05em}
+.tpl-elegant .pgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 18px;margin-top:10px}
+.tpl-elegant .pgrid .kv{margin:0;display:flex;gap:5px}
+.tpl-elegant .pgrid .k{display:inline}
+.tpl-elegant .photo{border-radius:50%;width:112px;height:112px;border:2px solid var(--ac)}
+.tpl-elegant .sec-h{font-family:'Amiri','Times New Roman',serif;font-size:20px;color:var(--ac);text-align:center;border-bottom:1px solid #ccc;margin-bottom:9px;line-height:1.5}
+/* compact */
+.tpl-compact{padding:34px 38px}
+.tpl-compact .head{display:flex;justify-content:space-between;align-items:center;gap:18px;border-bottom:4px solid var(--ac);padding-bottom:12px;margin-bottom:16px}
+.tpl-compact h1{font-size:32px;line-height:1.3;color:var(--ac)}
+.tpl-compact .role{color:#555;font-size:15px}
+.tpl-compact .cols{display:grid;grid-template-columns:1fr 235px;gap:0 24px;align-items:start}
+.tpl-compact .cs{background:var(--ac3);padding:14px 16px}
+.tpl-compact .sec-h{font-size:14px;font-weight:700;color:var(--ac);text-transform:uppercase;letter-spacing:.03em;border-bottom:2px solid var(--ac);margin-bottom:7px;line-height:1.6}
+.tpl-compact .cs .chip{background:#fff;border-color:var(--ac2)}
 .tpl-classic{padding:44px 52px}
 .tpl-classic .head{display:flex;gap:22px;align-items:flex-start;justify-content:space-between;border-bottom:2px solid #1b1b1b;padding-bottom:14px;margin-bottom:16px}
 .tpl-classic h1{font-family:'Amiri','Times New Roman',serif;font-size:36px;line-height:1.25;color:var(--ac)}
@@ -125,15 +163,15 @@ textarea.inp{min-height:92px;resize:vertical;line-height:1.8}
 .tpl-classic .sec-h{font-family:'Amiri','Times New Roman',serif;font-size:20px;color:var(--ac);border-bottom:1px solid #bbb;margin-bottom:8px;line-height:1.5}
 /* side */
 .tpl-side{display:grid;grid-template-columns:250px 1fr;min-height:1123px}
-.tpl-side .side{background:#2a2722;color:#f1ece0;padding:34px 22px}
-.tpl-side .main{padding:38px 36px}
+.tpl-side .cvside{background:#2a2722;color:#f1ece0;padding:34px 22px}
+.tpl-side .cvmain{padding:38px 36px}
 .tpl-side .photo{width:150px;height:180px;margin:0 auto 20px}
-.tpl-side .side .sec-h{font-size:12px;color:var(--ac2);border-bottom:1px solid #5a554a;padding-bottom:3px;margin-bottom:8px;font-weight:600}
-.tpl-side .side .chip{border-color:#6b665a;color:#f1ece0}
-.tpl-side .side .gl{color:#bdb6a5}
+.tpl-side .cvside .sec-h{font-size:12px;color:var(--ac2);border-bottom:1px solid #5a554a;padding-bottom:3px;margin-bottom:8px;font-weight:600}
+.tpl-side .cvside .chip{border-color:#6b665a;color:#f1ece0}
+.tpl-side .cvside .gl{color:#bdb6a5}
 .tpl-side h1{font-family:'Amiri',serif;font-size:34px;line-height:1.25;color:var(--ac)}
 .tpl-side .role{color:#444;margin-bottom:14px;font-size:15px}
-.tpl-side .main .sec-h{font-family:'Amiri',serif;font-size:20px;color:var(--ac);border-bottom:1px solid #ccc;margin-bottom:8px}
+.tpl-side .cvmain .sec-h{font-family:'Amiri',serif;font-size:20px;color:var(--ac);border-bottom:1px solid #ccc;margin-bottom:8px}
 /* minimal */
 .tpl-min{padding:42px 48px}
 .tpl-min .head{display:flex;gap:20px;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
@@ -160,15 +198,12 @@ textarea.inp{min-height:92px;resize:vertical;line-height:1.8}
   .grid{grid-template-columns:1fr}
 }
 @media print{
-  @page{size:A4;margin:12mm}
+  @page{size:A4;margin:0}
   body>*:not(#print-root){display:none!important}
   body{background:#fff}
   #print-root{display:block!important}
-  #print-root .cv{width:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  #print-root .tpl-classic,#print-root .tpl-min{padding:0}
-  #print-root .entry,#print-root .sec-h{break-inside:avoid}
-  #print-root .sec-h{break-after:avoid}
-  #print-root .tpl-side{min-height:0}
+  #print-root .onepage{break-inside:avoid;break-after:avoid;page-break-after:avoid}
+  #print-root .cv{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 #print-root{display:none}
 </style>
@@ -234,7 +269,7 @@ ar:{
  uiLbl:'لغة الواجهة:',foot:'أدوات عربية. مجانية، وتعمل داخل المتصفح. بيانات السيرة تُحفظ على جهازك، ولا تُحفظ في حسابك إلا بضغطك زر الحفظ (الحساب اختياري).',
  s1:'البيانات الشخصية',s2:'المؤهلات العلمية',s3:'الخبرات العملية',s4:'المهارات',s5:'الدورات التدريبية',s6:'اللغات',s7:'معلومات إضافية',s8:'المراجعة والتحميل',
  form:'النموذج',preview:'المعاينة',tpl:'القالب:',cvlang:'لغة السيرة:',pages:'صفحات تقريبًا:',
- tpl_classic:'كلاسيكي',tpl_side:'شريط جانبي',tpl_min:'مبسّط',
+ tpl_classic:'كلاسيكي',tpl_side:'شريط جانبي داكن',tpl_min:'مبسّط',tpl_sidelight:'شريط جانبي فاتح',tpl_modern:'عصري بترويسة ملوّنة',tpl_elegant:'أنيق',tpl_compact:'عمودان مضغوط',fit1:'صفحة واحدة',fitS:'صُغّر الخط تلقائيًا ليناسب صفحة واحدة',over:'المحتوى أكبر من صفحة واحدة. اختصر بعض النص أو اكتب أقل.',
  name:'الاسم الكامل',nat:'الجنسية',dob:'تاريخ الميلاد',res:'مكان الإقامة',phone:'رقم الجوال',email:'البريد الإلكتروني',addr:'العنوان',marital:'الحالة الاجتماعية',photo:'الصورة الشخصية',
  opt:'اختياري',choose:'اختر',single:'أعزب / عزباء',married:'متزوج / متزوجة',divorced:'مطلّق / مطلّقة',widowed:'أرمل / أرملة',
  upPhoto:'اختر صورة',rmPhoto:'حذف الصورة',noPhoto:'بدون صورة',
@@ -249,7 +284,7 @@ ar:{
  next:'التالي',prev:'السابق',req:'يرجى تعبئة الحقول المطلوبة (*) قبل المتابعة.',badEmail:'البريد الإلكتروني غير صحيح.',reqField:'هذا الحقل مطلوب.',
  reviewIntro:'راجع سيرتك في المعاينة، وعدّل القالب واللون واللغة من أعلاها. يمكنك الرجوع وتعديل أي بيانات قبل التحميل.',
  editData:'تعديل البيانات',dlPdf:'تحميل PDF',dlWord:'تحميل Word',printBtn:'طباعة / PDF نصي',sample:'جرّب بيانات تجريبية',reset:'مسح كل البيانات',
- pdfNote:'«تحميل PDF» ينتج ملفًا جاهزًا بصفحات A4 (نص على شكل صورة). لو تحتاج ملفًا نصيًا قابلًا للتحديد والبحث، اختر «طباعة / PDF نصي» ثم «حفظ كـ PDF».',
+ pdfNote:'السيرة دائمًا صفحة واحدة A4: يصغّر الموقع الخط تلقائيًا إن لزم، وإن زاد المحتوى كثيرًا يطلب منك الاختصار. ملف Word يُصغَّر تقريبًا لكن قد يمتد لصفحة ثانية حسب البرنامج. «تحميل PDF» ينتج ملفًا جاهزًا بصفحة A4 (نص على شكل صورة). لو تحتاج ملفًا نصيًا قابلًا للتحديد والبحث، اختر «طباعة / PDF نصي» ثم «حفظ كـ PDF».',
  working:'جارٍ التجهيز…',done:'تم تجهيز الملف.',fail:'تعذّر إنشاء الملف. تأكد من اتصالك بالإنترنت وأعد المحاولة.',
  confirmReset:'سيتم مسح كل البيانات المحفوظة. هل أنت متأكد؟',
  rv_personal:'البيانات الشخصية الأساسية',rv_edu:'المؤهلات',rv_exp:'الخبرات',rv_skills:'المهارات',rv_courses:'الدورات',rv_langs:'اللغات',rv_extra:'المعلومات الإضافية',
@@ -260,7 +295,7 @@ en:{
  uiLbl:'Interface language:',foot:'Arabic Tools. Free, runs in your browser. CV data is saved on your device only.',
  s1:'Personal details',s2:'Education',s3:'Work experience',s4:'Skills',s5:'Training courses',s6:'Languages',s7:'Additional info',s8:'Review & download',
  form:'Form',preview:'Preview',tpl:'Template:',cvlang:'CV language:',pages:'Approx. pages:',
- tpl_classic:'Classic',tpl_side:'Sidebar',tpl_min:'Minimal',
+ tpl_classic:'Classic',tpl_side:'Dark sidebar',tpl_min:'Minimal',tpl_sidelight:'Light sidebar',tpl_modern:'Modern header',tpl_elegant:'Elegant',tpl_compact:'Compact two-column',fit1:'One page',fitS:'Font auto-reduced to fit one page',over:'The content is longer than one page. Shorten some text.',
  name:'Full name',nat:'Nationality',dob:'Date of birth',res:'Place of residence',phone:'Mobile number',email:'Email',addr:'Address',marital:'Marital status',photo:'Profile photo',
  opt:'optional',choose:'Select',single:'Single',married:'Married',divorced:'Divorced',widowed:'Widowed',
  upPhoto:'Choose a photo',rmPhoto:'Remove photo',noPhoto:'No photo',
@@ -275,7 +310,7 @@ en:{
  next:'Next',prev:'Back',req:'Please fill in the required fields (*) before continuing.',badEmail:'Email address is not valid.',reqField:'This field is required.',
  reviewIntro:'Check your CV in the preview, and change the template, colour and language above it. You can go back and edit any data before downloading.',
  editData:'Edit data',dlPdf:'Download PDF',dlWord:'Download Word',printBtn:'Print / text PDF',sample:'Try sample data',reset:'Clear all data',
- pdfNote:'"Download PDF" gives a ready A4 file (text is rendered as an image). If you need selectable, searchable text, use "Print / text PDF" and choose "Save as PDF".',
+ pdfNote:'The CV is always a single A4 page: the font shrinks automatically if needed, and you are asked to shorten the text if it still does not fit. The Word file is scaled approximately but may run onto a second page depending on the app. "Download PDF" gives a ready A4 file (text is rendered as an image). If you need selectable, searchable text, use "Print / text PDF" and choose "Save as PDF".',
  working:'Preparing…',done:'File is ready.',fail:'Could not create the file. Check your connection and try again.',
  confirmReset:'This will erase all saved data. Are you sure?',
  rv_personal:'Required personal details',rv_edu:'Education',rv_exp:'Experience',rv_skills:'Skills',rv_courses:'Courses',rv_langs:'Languages',rv_extra:'Additional info',
@@ -283,7 +318,7 @@ en:{
 }};
 
 const COLORS=['#a3401f','#1f4e79','#2f6b4f','#5b3a7a','#333333'];
-const TPLS=['classic','side','min'];
+const TPLS=['classic','side','sidelight','min','modern','elegant','compact'];
 const blank={
  edu:()=>({deg:'',major:'',inst:'',country:'',year:'',grade:''}),
  exp:()=>({title:'',org:'',place:'',start:'',end:'',cur:false,desc:''}),
@@ -479,25 +514,56 @@ function buildCV(lang,tpl){
   B.vol=lines(S.ex.volunteer).length?sec(L.volunteer,listHtml(S.ex.volunteer)):'';
   B.skills=D.skills.length?sec(L.skills,chipsHtml(D.skills)):'';
   B.langs=D.langs.length?sec(L.langs,'<ul class="plain">'+D.langs.map(x=>'<li class="entry" style="margin-bottom:3px"><b style="font-weight:600">'+esc(x.name)+'</b>'+(x.level?' <span style="color:#666">— '+esc(level(x.level))+'</span>':'')+'</li>').join('')+'</ul>'):'';
-  const style='--ac:'+S.color+';--ac2:'+lighten(S.color,.55);
+  const style='--ac:'+S.color+';--ac2:'+lighten(S.color,.55)+';--ac3:'+lighten(S.color,.9);
   const role=D.role?'<div class="role">'+esc(D.role)+'</div>':'';
-  const wrapA='<div class="cv tpl-'+tpl+'" dir="'+dir+'" lang="'+lang+'" style="'+style+'">';
-  if(tpl==='side'){
+  const wrapA='<div class="cv tpl-'+tpl+(tpl==='sidelight'?' tpl-side':'')+'" dir="'+dir+'" lang="'+lang+'" style="'+style+'">';
+  if(tpl==='compact'){
+    const sideC=(D.contact.length?sec(L.contact,D.contact.map(kv).join('')):'')+B.skills+B.langs;
+    const mainC=B.summary+B.objective+B.exp+B.edu+B.courses+B.certs+B.ach+B.vol;
+    return wrapA+'<div class="head"><div><h1>'+nameH+'</h1>'+role+'</div>'+photo+'</div><div class="cols"><div class="cm">'+mainC+'</div><div class="cs">'+sideC+'</div></div></div>';
+  }
+  if(tpl==='side'||tpl==='sidelight'){
     const sideSec=(title,body)=>sec(title,body);
     const side=photo+(D.contact.length?sideSec(L.contact,D.contact.map(kv).join('')):'')+B.skills+B.langs;
     const main='<h1>'+nameH+'</h1>'+role+B.summary+B.objective+B.exp+B.edu+B.courses+B.certs+B.ach+B.vol;
-    return wrapA+'<aside class="side">'+side+'</aside><div class="main">'+main+'</div></div>';
+    return wrapA+'<aside class="cvside">'+side+'</aside><div class="cvmain">'+main+'</div></div>';
   }
   const pg='<div class="pgrid">'+D.contact.map(kv).join('')+'</div>';
   const headH='<div class="head"><div><h1>'+nameH+'</h1>'+role+pg+'</div>'+photo+'</div>';
   return wrapA+headH+B.summary+B.objective+B.exp+B.edu+B.skills+B.courses+B.langs+B.certs+B.ach+B.vol+'</div>';
 }
 
+
+/* ---------- one page only ---------- */
+const PAGE_H=1122,MIN_S=0.6;
+function mountCV(host,lang){
+  host.innerHTML='<div class="onepage">'+buildCV(lang||S.cv)+'</div>';
+  const wrap=host.firstElementChild,el=wrap.firstElementChild;
+  const side=/tpl-side/.test(el.className);
+  el.style.width='794px';el.style.transform='';el.style.minHeight=side?PAGE_H+'px':'';
+  let sc=1;
+  if(el.offsetHeight>PAGE_H){
+    for(sc=0.98;sc>=MIN_S-0.001;sc-=0.02){
+      el.style.width=(794/sc)+'px';el.style.transform='scale('+sc+')';
+      if(el.offsetHeight*sc<=PAGE_H)break;
+    }
+    if(sc<MIN_S)sc=MIN_S;
+    el.style.width=(794/sc)+'px';el.style.transform='scale('+sc+')';
+  }
+  if(side)el.style.minHeight=(PAGE_H/sc)+'px';
+  const over=el.offsetHeight*sc>PAGE_H+2;
+  return {wrap,el,scale:sc,over};
+}
+function measureFit(lang){
+  const h=document.createElement('div');h.style.cssText='position:fixed;left:-12000px;top:0;width:794px';document.body.appendChild(h);
+  try{return mountCV(h,lang)}finally{h.remove()}
+}
+
 /* ---------- preview ---------- */
 let tmr=null;
 function schedule(){save();clearTimeout(tmr);tmr=setTimeout(update,120);}
 function update(){
-  $('sheetin').innerHTML=buildCV(S.cv);
+  const mf=mountCV($('sheetin'),S.cv);window.__fit=mf;
   $('selTpl').value=S.tpl;$('selCvLang').value=S.cv;
   document.querySelectorAll('#sw button').forEach(b=>b.classList.toggle('on',b.dataset.color===S.color));
   fit();
@@ -505,9 +571,11 @@ function update(){
 function fit(){
   const box=$('sheetbox'),w=box.clientWidth-24;if(w<=0)return;
   const s=Math.min(1,w/794);const inn=$('sheetin');inn.style.transform='scale('+s+')';
-  const h=inn.firstElementChild?inn.firstElementChild.offsetHeight:1123;
-  const wrap=$('sheetwrap');wrap.style.width=Math.round(794*s)+'px';wrap.style.height=Math.round(h*s)+'px';
-  $('pcount').textContent=T[S.ui].pages+' '+Math.max(1,Math.ceil((h-20)/1087));
+  const wrap=$('sheetwrap');wrap.style.width=Math.round(794*s)+'px';wrap.style.height=Math.round(PAGE_H*s)+'px';
+  const f=window.__fit,pc=$('pcount');if(!f)return;
+  const tt=T[S.ui];
+  pc.textContent=f.over?tt.over:(f.scale<0.999?tt.fitS+' ('+Math.round(f.scale*100)+'%)':tt.fit1);
+  pc.style.color=f.over?'#b3261e':'';pc.style.fontWeight=f.over?'700':'';
 }
 window.addEventListener('resize',fit);
 
@@ -525,11 +593,15 @@ async function runDl(kind,btn){
     const blob=kind==='pdf'?await makePDF():await makeDocx();
     dlBlob(blob,fname()+(kind==='pdf'?'.pdf':'.docx'));
     st.className='status ok';st.textContent=t('done');
-  }catch(e){console.error(e);st.className='status err';st.textContent=t('fail');}
+  }catch(e){console.error(e);st.className='status err';st.textContent=(e&&e.message==='over')?t('over'):t('fail');}
   btn.disabled=false;
 }
 function doPrint(){
-  const r=$('print-root');r.innerHTML=buildCV(S.cv);
+  if(!guard())return;
+  const r=$('print-root');
+  r.style.cssText='display:block;position:fixed;left:-12000px;top:0;width:794px';
+  const f=mountCV(r,S.cv);r.style.cssText='';
+  if(f.over){r.innerHTML='';const st=$('dlStatus');st.className='status err';st.textContent=t('over');return;}
   const clear=()=>{r.innerHTML='';window.removeEventListener('afterprint',clear)};
   window.addEventListener('afterprint',clear);
   setTimeout(()=>window.print(),80);
@@ -538,36 +610,17 @@ function doPrint(){
 async function makePDF(){
   if(!window.html2canvas||!window.jspdf)throw new Error('libs');
   const host=document.createElement('div');host.style.cssText='position:fixed;left:-12000px;top:0;width:794px;background:#fff';
-  host.innerHTML=buildCV(S.cv);document.body.appendChild(host);
+  document.body.appendChild(host);
   try{
     if(document.fonts&&document.fonts.ready)await document.fonts.ready;
-    const el=host.firstElementChild;el.style.minHeight='0';
-    const H=el.offsetHeight,base=el.getBoundingClientRect().top,PH=1123,IN=40;
-    const spans=[];
-    el.querySelectorAll('.entry,.kv,.chips,.photo,.grp').forEach(n=>{const r=n.getBoundingClientRect();spans.push([r.top-base,r.bottom-base]);});
-    el.querySelectorAll('.sec').forEach(s=>{const h=s.querySelector('.sec-h'),b=s.querySelector('.sec-b');if(!h)return;const a=h.getBoundingClientRect(),fc=b&&b.firstElementChild?b.firstElementChild.getBoundingClientRect():a;spans.push([a.top-base,Math.max(a.bottom,fc.bottom)-base]);});
-    const cands=[...new Set(spans.map(s=>Math.round(s[0])))].sort((a,b)=>a-b);
-    const ok=y=>!spans.some(s=>y>s[0]+1&&y<s[1]-1);
-    const pages=[];let start=0;
-    while(start<H-2){
-      const cap=pages.length===0?PH-IN:PH-2*IN,limit=start+cap;
-      if(limit>=H){pages.push([start,H]);break;}
-      let cut=null;for(const y of cands){if(y>start+150&&y<=limit&&ok(y))cut=y;}
-      if(cut===null)cut=limit;
-      pages.push([start,cut]);start=cut;
-    }
-    const cv=await html2canvas(el,{scale:2,backgroundColor:'#ffffff',useCORS:true,width:794,windowWidth:794,logging:false});
+    const f=mountCV(host,S.cv);
+    if(f.over)throw new Error('over');
+    const sc=f.scale;
+    f.wrap.style.cssText='width:'+(794/sc)+'px;height:'+(PAGE_H/sc)+'px;overflow:visible;position:relative;background:#fff';
+    f.el.style.transform='none';f.el.style.minHeight=(PAGE_H/sc)+'px';
+    const cv=await html2canvas(f.wrap,{scale:2*sc,backgroundColor:'#ffffff',useCORS:true,width:794/sc,height:PAGE_H/sc,windowWidth:Math.ceil(794/sc),logging:false});
     const pdf=new jspdf.jsPDF({unit:'mm',format:'a4',compress:true});
-    const side=S.tpl==='side';
-    pages.forEach(([a,b],i)=>{
-      const c=document.createElement('canvas');c.width=794*2;c.height=PH*2;const x=c.getContext('2d');
-      x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
-      if(side){x.fillStyle='#2a2722';const rtl=S.cv==='ar';x.fillRect(rtl?(794-250)*2:0,0,250*2,c.height);}
-      const off=i===0?0:IN;
-      x.drawImage(cv,0,a*2,794*2,(b-a)*2,0,off*2,794*2,(b-a)*2);
-      if(i>0)pdf.addPage();
-      pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,210,297);
-    });
+    pdf.addImage(cv.toDataURL('image/jpeg',.93),'JPEG',0,0,210,297);
     return pdf.output('blob');
   }finally{host.remove();}
 }
@@ -575,7 +628,8 @@ async function makePDF(){
 async function makeDocx(){
   const X=window.docx;if(!X)throw new Error('docx');
   const lang=S.cv,D=dataFor(lang),L=D.L,rtl=lang==='ar',col=S.color.slice(1),FONT='Arial';
-  const run=(text,o={})=>new X.TextRun(Object.assign({text:String(text),font:FONT,size:21,rightToLeft:rtl},o));
+  const F=Math.max(.7,measureFit(lang).scale);
+  const run=(text,o={})=>new X.TextRun(Object.assign({text:String(text),font:FONT,size:21,rightToLeft:rtl},o,{size:Math.round((o.size||21)*F)}));
   const para=(children,o={})=>new X.Paragraph(Object.assign({children:Array.isArray(children)?children:[children],bidirectional:rtl,spacing:{after:60}},o));
   const kids=[];
   const h2=txt=>para(run(txt,{bold:true,size:27,color:col}),{spacing:{before:260,after:100},border:{bottom:{style:X.BorderStyle.SINGLE,size:6,color:'BBBBBB',space:2}},keepNext:true});
@@ -605,7 +659,7 @@ async function makeDocx(){
   [[L.certs,S.ex.certs],[L.achievements,S.ex.achievements],[L.volunteer,S.ex.volunteer]].forEach(([title,v])=>{if(lines(v).length){kids.push(h2(title));lines(v).forEach(l=>kids.push(bullet(l)));}});
   const doc=new X.Document({creator:'Arabic Tools',title:S.p.name||'CV',
     styles:{default:{document:{run:{font:FONT,size:21}}}},
-    sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:900,bottom:900,left:1000,right:1000}}},children:kids}]});
+    sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:Math.round(900*F),bottom:Math.round(900*F),left:Math.round(1000*F),right:Math.round(1000*F)}}},children:kids}]});
   return await X.Packer.toBlob(doc);
 }
 
